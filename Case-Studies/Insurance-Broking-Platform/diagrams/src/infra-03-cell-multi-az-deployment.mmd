@@ -1,0 +1,53 @@
+flowchart TB
+    USERS(["Staff in country offices"]) --> CF["CloudFront + WAF"] --> ALB["Application Load Balancer<br/>spans 3 Availability Zones"]
+
+    subgraph REGION["Primary region of the cell, for example ap-south-1 Mumbai"]
+        subgraph COMPUTE["Compute tier: ECS on Fargate, tasks spread across AZs"]
+            direction LR
+            subgraph AZA["AZ A"]
+                direction TB
+                GA["gateway-bff"] ~~~ AA["api"] ~~~ WA["worker"] ~~~ SA["scheduler"]
+            end
+            subgraph AZB["AZ B"]
+                direction TB
+                GB["gateway-bff"] ~~~ AB["api"] ~~~ WB["worker"] ~~~ SB["scheduler"]
+            end
+            subgraph AZC["AZ C"]
+                direction TB
+                AC["api"] ~~~ WC["worker"]
+            end
+        end
+
+        PRX["RDS Proxy<br/>connection pooling"]
+
+        subgraph DATA["Data tier: isolated subnets"]
+            direction LR
+            DBW[("Aurora writer<br/>AZ A")]
+            DBR1[("Aurora reader 1<br/>AZ B: reports, lists")]
+            DBR2[("Aurora reader 2<br/>AZ C: failover target")]
+            CA[("Valkey primary<br/>AZ A")]
+            CB[("Valkey replica<br/>AZ B")]
+        end
+
+        STORE[("Aurora cluster storage<br/>6 copies across 3 AZs")]
+        REGS["Regional services, Multi-AZ by design:<br/>SQS, SNS, S3, KMS, Secrets Manager, Cognito, CloudWatch"]
+    end
+
+    subgraph DR["In-country DR region, for example ap-south-2 Hyderabad"]
+        direction LR
+        GDB[("Aurora Global Database<br/>secondary cluster")]
+        S3R[("S3 replica bucket")]
+        TF["ECS services rebuilt<br/>from Terraform on demand"]
+    end
+
+    ALB --> COMPUTE
+    COMPUTE --> PRX
+    COMPUTE --> CA
+    COMPUTE --> REGS
+    PRX --> DBW
+    PRX --> DBR1
+    PRX --> DBR2
+    CA -.->|"replication"| CB
+    DBW & DBR1 & DBR2 --- STORE
+    STORE -.->|"storage-level replication,<br/>RPO under 1 minute"| GDB
+    REGS -.->|"S3 replication"| S3R

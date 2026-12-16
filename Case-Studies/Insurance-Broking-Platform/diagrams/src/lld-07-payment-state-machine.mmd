@@ -1,0 +1,29 @@
+stateDiagram-v2
+    direction TB
+    [*] --> Created: Payment link / mandate / payout requested
+    Created --> PendingApproval: Outgoing payment
+    PendingApproval --> Approved: Maker-checker (dual above threshold)
+    PendingApproval --> Rejected: Approver rejects
+    Approved --> Screening: Sanctions check on payee
+    Screening --> Blocked: Potential match
+    Screening --> Submitted: Clear
+    Created --> Pending: Incoming collection
+    Pending --> Captured: Webhook verified + confirmed via provider API
+    Pending --> Failed: Declined / expired
+    Submitted --> Captured: Bank status report (pain.002) accepted
+    Submitted --> Failed: Rejected by bank
+    Captured --> Reconciled: Matched to settlement report, bank statement and ledger
+    Captured --> Refunded: Refund issued
+    Captured --> Reversed: Chargeback / bank reversal
+    Reconciled --> [*]
+    Refunded --> [*]
+    Reversed --> [*]
+    Failed --> [*]
+    Rejected --> [*]
+    Blocked --> [*]
+
+    note right of Captured
+        Every transition is logged,
+        idempotent and posts to the
+        ledger through the outbox
+    end note

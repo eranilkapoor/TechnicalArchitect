@@ -24,7 +24,7 @@ Converting real/practice projects into architecture case studies, per the "Pro T
 * [Travel CRM](Case-Studies/Travel-CRM/README.md) — multi-tenant Travel Management CRM: business plan ([Plan.md](Case-Studies/Travel-CRM/Plan.md)), API spec ([openapi.yaml](Case-Studies/Travel-CRM/openapi.yaml)), DB schema ([schema.sql](Case-Studies/Travel-CRM/schema.sql)), and [Gantt chart](Case-Studies/Travel-CRM/Gantt-Chart.jpeg)
 * [E-commerce ERP & CRM](Case-Studies/E-commerce-ERP-CRM.md) — multi-vendor e-commerce platform combining ERP, CRM, and marketplace modules
 * [Zerodha-like Stock Trading App](Case-Studies/Zerodha-like-Stock-Trading-App.md) — end-to-end PMP-style project plan for a SEBI-compliant trading platform
-* [Insurance Broking Platform (APAC)](Case-Studies/Insurance-Broking-Platform/Technical-Architecture.md) — modernising a WinForms/Oracle broking system to a .NET 10 + React modular monolith on AWS regional cells: [target tech stack](Case-Studies/Insurance-Broking-Platform/Target-Tech-Stack.md) and [technical architecture](Case-Studies/Insurance-Broking-Platform/Technical-Architecture.md)
+* [Insurance Broking Platform (APAC)](Case-Studies/Insurance-Broking-Platform/Technical-Architecture.md) — modernising a WinForms/Oracle broking system to a .NET 10 + React modular monolith on AWS regional cells: [target tech stack](Case-Studies/Insurance-Broking-Platform/Target-Tech-Stack.md), [technical architecture](Case-Studies/Insurance-Broking-Platform/Technical-Architecture.md) and [diagram gallery](Case-Studies/Insurance-Broking-Platform/diagrams/README.md) (32 HLD/LLD diagrams as PNG and SVG)
 
 ---
 

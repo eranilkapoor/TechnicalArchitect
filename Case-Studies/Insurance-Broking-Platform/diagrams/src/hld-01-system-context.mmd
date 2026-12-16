@@ -1,0 +1,42 @@
+flowchart LR
+    subgraph Staff["Internal users, per country"]
+        U1["Broking, Claims and<br/>Accounts staff"]
+        U2["Managers, Compliance,<br/>Auditors, Admins"]
+    end
+
+    IDP["Corporate identity<br/>Entra ID, Okta or AD<br/>per country company"]
+
+    P(["Insurance Broking Platform<br/>regional cells on AWS"])
+
+    subgraph Market["Insurance market"]
+        INS["Insurers<br/>API, SFTP, email"]
+        REI["Co-insurers and<br/>reinsurers"]
+        LA["Surveyors and<br/>loss adjusters"]
+    end
+
+    subgraph Money["Money movement"]
+        PSP["Adyen, Stripe and<br/>regional gateways"]
+        BANK["Cash-management banks<br/>APIs, host-to-host files"]
+        RAILS["Local rails: PayNow, UPI, DuitNow,<br/>PromptPay, QRIS, FPS, PayTo"]
+    end
+
+    subgraph Corp["Corporate systems"]
+        ERP["ERPs per entity: SAP, NetSuite,<br/>Dynamics 365, Xero, MYOB, Tally"]
+        M365["Microsoft 365<br/>SharePoint"]
+        SAN["Sanctions screening<br/>World-Check, Dow Jones"]
+        ESIGN["E-signature: Docusign,<br/>Singpass, Aadhaar eSign"]
+    end
+
+    subgraph Out["Outbound parties"]
+        CL["Clients<br/>email, SMS, WhatsApp,<br/>payment links"]
+        REG["Regulators<br/>MAS, APRA, IRDAI, BNM, OJK"]
+        GRP["Group reporting<br/>Singapore hub"]
+    end
+
+    U1 & U2 -->|"browser, HTTPS"| P
+    IDP <-->|"OIDC federation"| P
+    P <-->|"quotes, policies,<br/>statements, claims"| Market
+    P <-->|"payment links, webhooks,<br/>virtual accounts, payouts"| Money
+    PSP --- RAILS
+    P <-->|"journals, screening,<br/>documents, signatures"| Corp
+    P -->|"documents, notices,<br/>returns, permitted data"| Out

@@ -1,0 +1,26 @@
+sequenceDiagram
+    autonumber
+    participant BANK as Bank / PSP
+    participant PAY as Payments module
+    participant ACC as Accounting
+    participant CC as Credit Control
+    actor AE as Accounts Executive
+    actor FA as Finance Approver
+    participant SAN as Sanctions screening
+    participant ERP as Entity ERP
+
+    BANK->>PAY: Webhook / virtual account credit / camt.053 file
+    PAY->>PAY: Verify signature, confirm with provider API, dedupe
+    PAY-->>ACC: PaymentReceived
+    ACC->>ACC: Auto-match by virtual account or reference, else queue for manual allocation
+    ACC-->>CC: ReceiptAllocated (update ageing)
+    AE->>ACC: Prepare remittance batch for insurer
+    ACC->>FA: Maker-checker approval (dual above threshold)
+    FA->>ACC: Approve
+    ACC-->>PAY: RemittanceApproved
+    PAY->>SAN: Screen payee
+    SAN-->>PAY: Clear
+    PAY->>BANK: Payout via bank API / pain.001 file
+    BANK-->>PAY: Status report (pain.002)
+    PAY-->>ACC: PayoutCompleted
+    ACC->>ERP: Journal export (daily)

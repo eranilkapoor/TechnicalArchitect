@@ -1,0 +1,14 @@
+flowchart LR
+    PR["Pull request"] --> B["Build .NET + web<br/>(ARM64 image)"]
+    B --> T1["Unit, architecture,<br/>component tests"]
+    T1 --> T2["Integration tests<br/>(Testcontainers)"]
+    T2 --> S["SAST (SonarQube, CodeQL),<br/>SCA, Trivy, IaC policy"]
+    S --> PV["Ephemeral preview env<br/>(dev region)"]
+    PV --> M["Merge to main"]
+    M --> SIGN["SBOM, sign image,<br/>push to ECR (replicated)"]
+    SIGN --> D1["Deploy Test<br/>+ Playwright, ZAP, k6"]
+    D1 --> D2["Deploy UAT<br/>+ parity tests gate"]
+    D2 --> D3["Pre-prod<br/>(prod-like data, masked)"]
+    D3 --> CAB{"Release approval"}
+    CAB --> P1["Prod: smallest cell first<br/>blue/green"]
+    P1 --> P2["Prod: remaining cells<br/>in waves"]

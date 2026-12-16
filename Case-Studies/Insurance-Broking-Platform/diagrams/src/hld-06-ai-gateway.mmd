@@ -1,0 +1,9 @@
+flowchart LR
+    MOD["Business modules"] --> GWAI["AI gateway<br/>(Platform module)"]
+    GWAI --> POL{"Residency policy<br/>per cell"}
+    POL -->|"in-region"| BR["Amazon Bedrock<br/>Claude and other models"]
+    POL -->|"documents"| TX["Amazon Textract"]
+    GWAI --> GR["Bedrock Guardrails<br/>PII redaction, denied topics"]
+    GWAI --> VEC[("pgvector / Bedrock<br/>Knowledge Bases")]
+    GWAI --> LOG[("Prompt and output log,<br/>evaluation sets")]
+    BR --> HITL["Staff confirm every<br/>extracted value"]

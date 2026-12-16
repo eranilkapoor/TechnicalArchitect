@@ -1,0 +1,23 @@
+sequenceDiagram
+    autonumber
+    actor U as User
+    participant SPA as React SPA
+    participant BFF as gateway-bff
+    participant COG as Cognito (cell)
+    participant IDP as Country IdP (Entra ID / Okta)
+    participant API as api
+
+    U->>SPA: Open app
+    SPA->>BFF: GET /bff/user (no session)
+    BFF-->>SPA: 401
+    SPA->>BFF: GET /bff/login
+    BFF->>COG: OIDC authorize (code + PKCE)
+    COG->>IDP: Federated sign-in
+    IDP-->>COG: Assertion (after MFA / passkey)
+    COG-->>BFF: Authorization code
+    BFF->>COG: Exchange code for tokens
+    BFF-->>SPA: Set-Cookie: __Host-session (HttpOnly, Secure, SameSite=Strict)
+    SPA->>BFF: GET /api/v1/... (cookie + anti-forgery header)
+    BFF->>API: Forward with access token (5 to 15 min JWT)
+    API->>API: Validate JWT, load permissions (cached), set RLS context
+    API-->>SPA: Response

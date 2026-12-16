@@ -1,0 +1,25 @@
+gantt
+    title Indicative modernisation roadmap
+    dateFormat YYYY-MM-DD
+    axisFormat %b %Y
+    todayMarker off
+
+    section Phase 0 Discovery
+    Discovery, rules and report inventory, ADRs        :p0, 2027-01-04, 2027-03-31
+    section Phase 1 Foundations
+    Landing zone, network, CI/CD, Terraform cell        :p1a, 2027-03-01, 2027-05-31
+    Platform module - identity, audit, docs, workflow   :p1b, 2027-04-01, 2027-07-31
+    Master Data and country pack engine                 :p1c, 2027-05-01, 2027-07-31
+    section Phase 2 Core modules
+    Client and CRM, Placement, Policy                   :p2a, 2027-07-01, 2027-12-31
+    Ledger, Brokerage, Payments, Credit Control         :p2b, 2027-09-01, 2028-03-31
+    Claims and Reporting                                :p2c, 2028-01-01, 2028-04-30
+    Parity harness and data migration pipeline          :p2d, 2027-08-01, 2028-03-31
+    section Phase 3 Country waves
+    Pilot - smallest country                            :p3a, 2028-04-01, 2028-06-30
+    Wave 2 - Singapore hub countries                    :p3b, 2028-07-01, 2028-10-31
+    Wave 3 - India and Australia cells                  :p3c, 2028-10-01, 2029-02-28
+    Wave 4 - remaining countries                        :p3d, 2029-02-01, 2029-07-31
+    section Phase 4 Retire and optimise
+    Citrix and Oracle decommission per country          :p4a, 2028-07-01, 2029-08-31
+    AI phases 2 and 3, .NET 12 LTS upgrade              :p4b, 2028-06-01, 2029-05-31

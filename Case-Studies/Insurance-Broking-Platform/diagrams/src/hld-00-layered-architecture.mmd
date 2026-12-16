@@ -1,0 +1,103 @@
+block-beta
+    columns 1
+
+    block:r1
+        columns 5
+        h1["1. Users and channels"]
+        u1["Broking, Claims,<br/>Accounts staff"]
+        u2["Managers, Compliance,<br/>Auditors, Admins"]
+        u3["Partners: insurers,<br/>banks, PSPs"]
+        u4["Clients: email, SMS,<br/>WhatsApp, payment links"]
+    end
+
+    block:r2
+        columns 6
+        h2["2. Edge and access"]
+        e1["CloudFront<br/>WAF + Shield"]
+        e2["Route 53 +<br/>cell directory"]
+        e3["Application<br/>Load Balancer"]
+        e4["API Gateway<br/>partner APIs, mTLS"]
+        e5["Transfer Family<br/>SFTP"]
+    end
+
+    block:r3
+        columns 3
+        h3["3. Presentation and gateway"]
+        p1["React 19 + TypeScript SPA<br/>MUI v7, AG Grid, TanStack, i18next"]
+        p2["gateway-bff<br/>YARP strangler routing, OIDC cookie BFF"]
+    end
+
+    block:r4
+        columns 6
+        h4["4. Business modules<br/>(.NET 10 modular monolith)"]
+        m1["Client & CRM"]
+        m2["Placement & Broking"]
+        m3["Policy Admin"]
+        m4["Claims"]
+        m5["Premium Accounting"]
+        space
+        m6["Brokerage & Commission"]
+        m7["Credit Control"]
+        m8["Payments & Treasury"]
+        m9["Master Data &<br/>Country Packs"]
+        m10["Reporting"]
+    end
+
+    block:r5
+        columns 8
+        h5["5. Platform services"]
+        s1["Identity &<br/>Authorization"]
+        s2["Audit"]
+        s3["Documents<br/>QuestPDF"]
+        s4["Notifications<br/>SES, SMS, WhatsApp"]
+        s5["Workflow<br/>Elsa 3"]
+        s6["Jobs<br/>Hangfire"]
+        s7["AI gateway<br/>Bedrock, Textract"]
+    end
+
+    block:r6
+        columns 5
+        h6["6. Integration"]
+        i1["Outbox +<br/>Wolverine"]
+        i2["SQS + SNS"]
+        i3["EventBridge"]
+        i4["Insurer, bank, PSP,<br/>ERP adapters"]
+    end
+
+    block:r7
+        columns 5
+        h7["7. Data"]
+        d1[("Aurora PostgreSQL<br/>schema per module, RLS")]
+        d2[("ElastiCache<br/>for Valkey")]
+        d3[("S3 documents<br/>Object Lock")]
+        d4[("Data lake: S3, Glue,<br/>Athena, Redshift")]
+    end
+
+    block:r8
+        columns 5
+        h8["Cross-cutting"]
+        x1["Security: Cognito, KMS,<br/>Secrets Manager, GuardDuty,<br/>Security Hub, Macie"]
+        x2["Observability: Serilog,<br/>ADOT, CloudWatch,<br/>X-Ray, Managed Grafana"]
+        x3["Delivery: GitHub Actions,<br/>Terraform, ECR,<br/>ECS on Fargate"]
+        x4["Governance: Control Tower,<br/>SCP residency guard rails,<br/>Backup Vault Lock"]
+    end
+
+    classDef head fill:#1f3b63,stroke:#1f3b63,color:#ffffff
+    classDef chan fill:#e8f1fb,stroke:#5b7aa9
+    classDef edge fill:#e6f4f1,stroke:#3c8c7c
+    classDef pres fill:#eef0fb,stroke:#5b62a9
+    classDef mod fill:#fff4e0,stroke:#c98a1e
+    classDef plat fill:#f3ecfa,stroke:#8a5bb0
+    classDef integ fill:#e9f6e9,stroke:#4f9a4f
+    classDef data fill:#fdecec,stroke:#b85454
+    classDef xcut fill:#f2f2f2,stroke:#777777
+
+    class h1,h2,h3,h4,h5,h6,h7,h8 head
+    class u1,u2,u3,u4 chan
+    class e1,e2,e3,e4,e5 edge
+    class p1,p2 pres
+    class m1,m2,m3,m4,m5,m6,m7,m8,m9,m10 mod
+    class s1,s2,s3,s4,s5,s6,s7 plat
+    class i1,i2,i3,i4 integ
+    class d1,d2,d3,d4 data
+    class x1,x2,x3,x4 xcut

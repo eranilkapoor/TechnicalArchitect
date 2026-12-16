@@ -1,0 +1,22 @@
+stateDiagram-v2
+    direction LR
+    [*] --> Notified: Client reports loss
+    Notified --> Registered: Policy and cover checked
+    Registered --> WithInsurer: Notified to insurer(s)
+    WithInsurer --> Surveying: Surveyor / loss adjuster appointed
+    Surveying --> DocumentsPending: Documents requested
+    DocumentsPending --> UnderAssessment: Documents complete
+    WithInsurer --> UnderAssessment: No survey needed
+    UnderAssessment --> Offered: Insurer offer received
+    Offered --> Negotiating: Client disputes
+    Negotiating --> Offered: Revised offer
+    Offered --> Settled: Client accepts, payment received
+    UnderAssessment --> Declined: Not covered
+    Declined --> Negotiating: Broker advocates
+    Settled --> Closed
+    Declined --> Closed
+    Notified --> Withdrawn: Client withdraws
+    Withdrawn --> Closed
+    Closed --> Reopened: New information
+    Reopened --> UnderAssessment
+    Closed --> [*]

@@ -1,0 +1,42 @@
+flowchart TB
+    subgraph Global["Global (no personal data)"]
+        DNS["Route 53<br/>*.broking.example"]
+        CFG["CloudFront + WAF<br/>SPA bundle"]
+        DIR["Cell directory<br/>email domain → cell<br/>(no personal data)"]
+    end
+
+    subgraph SG["Singapore hub cell (ap-southeast-1)"]
+        SGE["Entities: Singapore,<br/>Philippines, Vietnam, ..."]
+        SGDB[("Aurora: multi-entity,<br/>RLS by entity_id")]
+    end
+
+    subgraph IN["India cell (ap-south-1)"]
+        INE["Entity: India"]
+        INDB[("Aurora: single entity")]
+        INDR[("DR: ap-south-2<br/>Hyderabad")]
+    end
+
+    subgraph AU["Australia cell (ap-southeast-2)"]
+        AUE["Entity: Australia"]
+        AUDB[("Aurora: single entity")]
+        AUDR[("DR: ap-southeast-4<br/>Melbourne")]
+    end
+
+    subgraph MORE["Other cells as needed"]
+        JP["Japan: Tokyo / Osaka"]
+        MY["Malaysia, Indonesia,<br/>Thailand, HK, Korea, Taiwan, NZ"]
+    end
+
+    subgraph GRP["Group reporting (Singapore)"]
+        LAKE[("Data lake:<br/>aggregated or<br/>pseudonymised only")]
+    end
+
+    DNS --> CFG
+    CFG --> DIR
+    DIR -->|"sg.broking.example"| SG
+    DIR -->|"in.broking.example"| IN
+    DIR -->|"au.broking.example"| AU
+    DIR --> MORE
+    INDB -. "Aurora Global DB<br/>(in-country)" .-> INDR
+    AUDB -. "Aurora Global DB<br/>(in-country)" .-> AUDR
+    SG & IN & AU & MORE -. "permitted extracts only" .-> LAKE

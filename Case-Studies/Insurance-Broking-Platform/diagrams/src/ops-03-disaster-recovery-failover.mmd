@@ -1,0 +1,25 @@
+sequenceDiagram
+    autonumber
+    participant MON as CloudWatch alarms + Synthetics
+    actor IC as Incident commander
+    participant IM as Incident Manager runbook
+    participant AUR as Aurora Global Database
+    participant TF as Terraform pipeline
+    participant ECS as ECS services (DR region)
+    participant DNS as Route 53
+    actor BIZ as Country lead
+
+    MON->>IC: Primary region unhealthy (canaries and error rate)
+    IC->>IM: Start DR runbook for the cell
+    IC->>BIZ: Confirm failover decision (RTO 1 to 4 hours)
+    BIZ-->>IC: Approved
+    IM->>AUR: Switchover or failover: promote secondary in DR region
+    AUR-->>IM: Secondary is writer (RPO under 1 minute)
+    IM->>TF: Apply cell module with region = DR region
+    TF->>ECS: Start gateway-bff, api, worker, scheduler from ECR replica
+    ECS-->>IM: Health checks pass
+    IM->>DNS: Switch cell hostname to DR ALB
+    IM->>MON: Run smoke tests and reconciliation checks
+    MON-->>IC: Green
+    IC->>BIZ: Service restored, measured RPO and RTO recorded
+    Note over IC,BIZ: Single-region countries follow the backup-restore runbook only where the law allows copies out of the region

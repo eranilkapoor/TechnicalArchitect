@@ -1,0 +1,26 @@
+flowchart LR
+    MD["Master Data"]
+    CRM["Client & CRM"]
+    PL["Placement & Broking"]
+    PA["Policy Administration"]
+    CLM["Claims"]
+    ACC["Premium Accounting<br/>(ledger)"]
+    BRK["Brokerage &<br/>Commission"]
+    CC["Credit Control"]
+    PAY["Payments &<br/>Treasury"]
+    REP["Reporting"]
+    PLT["Platform: identity, audit,<br/>documents, notifications,<br/>workflow, AI"]
+
+    MD -. "reference data<br/>(cached, versioned)" .-> CRM & PL & PA & ACC & BRK
+    CRM -- "KycCompleted" --> PL
+    PL -- "PlacementBound" --> PA
+    PA -- "PolicyIssued /<br/>EndorsementApproved /<br/>PolicyCancelled" --> ACC
+    PA -- "PolicyIssued" --> CLM
+    PA -- "RenewalDue" --> PL
+    ACC -- "DebitNoteIssued" --> BRK & CC
+    PAY -- "PaymentReceived" --> ACC
+    ACC -- "RemittanceApproved" --> PAY
+    PAY -- "PayoutCompleted" --> ACC
+    ACC -- "ReceiptAllocated" --> CC
+    ACC & PA & CLM & BRK -- "all events" --> REP
+    PLT --- CRM & PL & PA & CLM & ACC

@@ -1,0 +1,14 @@
+flowchart LR
+    subgraph Before["Before cutover (per country)"]
+        W1["WinForms via Citrix"] --> O1[("Oracle")]
+        O1 -- "DMS full load + CDC" --> A1[("Aurora (shadow)")]
+        A1 --> PT["Parity and<br/>reconciliation checks"]
+    end
+    subgraph Cutover["Cutover weekend"]
+        F["Freeze legacy writes"] --> L["Final CDC sync,<br/>row counts and checksums<br/>on financial tables"] --> S["Switch users and<br/>integrations (YARP routes,<br/>DNS, Citrix access removed)"]
+    end
+    subgraph After["After cutover"]
+        W2["React SPA"] --> A2[("Aurora (system of record)")]
+        O2[("Oracle read-only<br/>archive, then retired")]
+    end
+    Before --> Cutover --> After

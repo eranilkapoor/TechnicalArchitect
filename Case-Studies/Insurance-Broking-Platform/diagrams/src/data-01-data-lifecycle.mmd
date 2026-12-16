@@ -1,0 +1,7 @@
+flowchart LR
+    A["Create<br/>(validated, audited)"] --> B["Active<br/>Aurora + S3 Standard"]
+    B --> C["Closed<br/>policy or claim ended"]
+    C --> D["Archive<br/>S3 Glacier Instant /<br/>Deep Archive,<br/>Object Lock retained"]
+    D --> E["Retention ends<br/>(country pack)"]
+    E --> F["Anonymise personal data,<br/>keep financial aggregates"]
+    E --> G["Delete documents<br/>after lock expiry"]

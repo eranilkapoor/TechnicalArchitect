@@ -7,6 +7,8 @@
 | **Based on** | [Target tech stack for the modernized insurance broking platform](Target-Tech-Stack.md) |
 | **Scope** | Replacement of the 25-year-old WinForms / .NET Framework / Oracle desktop platform (delivered over Citrix) with a web-based, multi-country, cloud-native platform on AWS |
 
+> Rendered images (PNG and SVG) of every diagram, plus extra low-level diagrams, are in the [diagram gallery](diagrams/README.md).
+>
 > This document turns the target tech stack into a buildable architecture: context, modules, data, flows, deployment, security, operations and migration. Every technology named here comes from the tech stack doc unless it is marked as an addition. Version numbers are as of December 2026.
 
 ---
@@ -141,17 +143,15 @@ The [open questions](Target-Tech-Stack.md#open-questions-for-the-client) in the 
 ## 4. System context (C4 level 1)
 
 ```mermaid
-flowchart TB
-    subgraph Staff["Internal users (per country)"]
+flowchart LR
+    subgraph Staff["Internal users, per country"]
         U1["Broking, Claims and<br/>Accounts staff"]
         U2["Managers, Compliance,<br/>Auditors, Admins"]
     end
 
-    P(["Insurance Broking Platform<br/>(regional cells on AWS)"])
+    IDP["Corporate identity<br/>Entra ID, Okta or AD<br/>per country company"]
 
-    subgraph Identity["Corporate identity"]
-        IDP["Entra ID / Okta / AD<br/>per country company"]
-    end
+    P(["Insurance Broking Platform<br/>regional cells on AWS"])
 
     subgraph Market["Insurance market"]
         INS["Insurers<br/>API, SFTP, email"]
@@ -160,37 +160,31 @@ flowchart TB
     end
 
     subgraph Money["Money movement"]
-        PSP["Adyen / Stripe and<br/>regional gateways"]
-        BANK["Cash-management banks<br/>APIs, H2H files"]
-        RAILS["Local rails: PayNow, UPI,<br/>DuitNow, PromptPay, QRIS, FPS, PayTo"]
+        PSP["Adyen, Stripe and<br/>regional gateways"]
+        BANK["Cash-management banks<br/>APIs, host-to-host files"]
+        RAILS["Local rails: PayNow, UPI, DuitNow,<br/>PromptPay, QRIS, FPS, PayTo"]
     end
 
     subgraph Corp["Corporate systems"]
-        ERP["ERPs per entity:<br/>SAP, NetSuite, D365, Xero, MYOB, Tally"]
-        M365["Microsoft 365 / SharePoint"]
-        SAN["Sanctions screening<br/>World-Check / Dow Jones"]
-        ESIGN["E-signature<br/>Docusign, Singpass, Aadhaar eSign"]
+        ERP["ERPs per entity: SAP, NetSuite,<br/>Dynamics 365, Xero, MYOB, Tally"]
+        M365["Microsoft 365<br/>SharePoint"]
+        SAN["Sanctions screening<br/>World-Check, Dow Jones"]
+        ESIGN["E-signature: Docusign,<br/>Singpass, Aadhaar eSign"]
     end
 
-    CL["Clients<br/>(email, SMS, WhatsApp, payment links)"]
-    REG["Regulators<br/>MAS, APRA, IRDAI, BNM, OJK, ..."]
-    GRP["Group reporting and<br/>management (Singapore hub)"]
+    subgraph Out["Outbound parties"]
+        CL["Clients<br/>email, SMS, WhatsApp,<br/>payment links"]
+        REG["Regulators<br/>MAS, APRA, IRDAI, BNM, OJK"]
+        GRP["Group reporting<br/>Singapore hub"]
+    end
 
-    U1 & U2 -->|"Browser, HTTPS"| P
-    P -->|"OIDC federation"| IDP
-    P <-->|"Quotes, policies,<br/>statements, claims"| INS
-    P <--> REI
-    P <--> LA
-    P <-->|"Payment links, webhooks"| PSP
-    P <-->|"Virtual accounts, statements,<br/>pain.001 payouts"| BANK
+    U1 & U2 -->|"browser, HTTPS"| P
+    IDP <-->|"OIDC federation"| P
+    P <-->|"quotes, policies,<br/>statements, claims"| Market
+    P <-->|"payment links, webhooks,<br/>virtual accounts, payouts"| Money
     PSP --- RAILS
-    P -->|"Journals"| ERP
-    P <--> M365
-    P -->|"Payee screening"| SAN
-    P <--> ESIGN
-    P -->|"Documents, notices,<br/>payment links"| CL
-    P -->|"Regulatory returns"| REG
-    P -->|"Permitted, aggregated data"| GRP
+    P <-->|"journals, screening,<br/>documents, signatures"| Corp
+    P -->|"documents, notices,<br/>returns, permitted data"| Out
 ```
 
 ---
@@ -277,73 +271,89 @@ One **regional cell**. Every cell has the same containers; only configuration an
 
 ```mermaid
 flowchart TB
-    subgraph Browser["Staff browser"]
-        SPA["React 19 SPA<br/>TypeScript, Vite, MUI, AG Grid"]
+    SPA["Staff browser<br/>React 19 SPA"]
+    PIN["Partners calling in<br/>insurers, banks, PSP webhooks"]
+
+    subgraph EDGE["Edge"]
+        direction LR
+        CF["CloudFront + WAF + Shield"]
+        S3W[("S3: SPA bundle")]
     end
 
-    subgraph Edge["Edge"]
-        CF["Amazon CloudFront<br/>+ AWS WAF + Shield"]
-        S3W[("S3: static SPA bundle")]
-    end
+    subgraph CELL["Regional cell: one AWS region, Multi-AZ"]
+        subgraph IN["Ingress"]
+            direction LR
+            ALB["Application Load Balancer + WAF"]
+            APIGW["API Gateway<br/>partner APIs, mTLS"]
+            SFTP["Transfer Family SFTP"]
+        end
 
-    subgraph Cell["Regional cell (one AWS region, Multi-AZ)"]
-        ALB["Application Load Balancer<br/>+ WAF"]
-        subgraph ECS["Amazon ECS on Fargate (ARM64 / Graviton)"]
-            GW["gateway-bff<br/>YARP + OIDC cookie BFF"]
-            API["api<br/>modular monolith<br/>REST / OpenAPI 3.1"]
-            WRK["worker<br/>Wolverine handlers,<br/>outbox relay, Elsa workflows,<br/>document rendering"]
+        subgraph ECS["ECS on Fargate, ARM64: one image, four run modes"]
+            direction LR
+            GW["gateway-bff<br/>YARP + OIDC BFF"]
+            API["api<br/>modular monolith<br/>REST, OpenAPI 3.1"]
+            WRK["worker<br/>Wolverine handlers, outbox relay,<br/>Elsa workflows, rendering, adapters"]
             SCH["scheduler<br/>Hangfire jobs"]
         end
-        LMB["AWS Lambda<br/>file parsers, S3 event handlers"]
-        COG["Amazon Cognito<br/>user pool (regional)"]
-        PRX["RDS Proxy"]
-        AUR[("Aurora PostgreSQL<br/>writer + reader(s)<br/>schema per module, RLS")]
-        VAL[("ElastiCache for Valkey")]
-        SQS["SQS queues + SNS topics"]
-        EB["EventBridge bus<br/>(cell)"]
-        S3D[("S3: documents<br/>Object Lock")]
-        S3I[("S3: inbound / outbound files")]
-        SFTP["AWS Transfer Family<br/>SFTP per insurer/bank"]
-        APIGW["Amazon API Gateway<br/>partner APIs, mTLS"]
-        BR["Amazon Bedrock<br/>+ Textract"]
-        SM["Secrets Manager + KMS"]
-        CW["CloudWatch, X-Ray,<br/>Managed Grafana"]
+
+        subgraph MSG["Messaging"]
+            direction LR
+            LMB["Lambda file parsers"]
+            SQS["SQS + SNS"]
+            EB["EventBridge cell bus"]
+        end
+
+        subgraph DATA["Data"]
+            direction LR
+            AUR[("Aurora PostgreSQL via RDS Proxy<br/>schema per module, RLS")]
+            VAL[("ElastiCache for Valkey")]
+            S3D[("S3 documents and files<br/>Object Lock")]
+        end
+
+        subgraph SVC["Regional services"]
+            direction LR
+            COG["Cognito user pool"]
+            AI["Bedrock + Textract"]
+            XC["Secrets Manager, KMS,<br/>CloudWatch, X-Ray, Grafana"]
+        end
     end
 
-    subgraph Legacy["Legacy (during migration)"]
-        LEG["WinForms over Citrix<br/>+ legacy service facade"]
+    POUT["Partners called out<br/>insurer APIs, bank payouts,<br/>PSPs, ERPs, SES, SMS"]
+
+    subgraph LEGACY["Legacy, during migration"]
+        LEG["WinForms over Citrix<br/>+ legacy facade"]
         ORA[("Oracle")]
     end
 
-    subgraph Group["Group layer (Singapore hub)"]
-        LAKE[("S3 data lake + Glue + Athena<br/>Redshift Serverless")]
-        QS["Amazon QuickSight"]
+    subgraph GROUP["Group layer, Singapore"]
+        LAKE[("Data lake + Redshift")] --> QS["QuickSight"]
     end
 
     SPA --> CF
     CF --> S3W
-    CF -->|"/bff, /api"| ALB
+    CF -->|"/bff and /api"| ALB
+    PIN --> APIGW
+    PIN --> SFTP
     ALB --> GW
-    GW -->|"OIDC"| COG
-    GW -->|"migrated routes"| API
-    GW -->|"not yet migrated"| LEG
-    API --> PRX --> AUR
-    WRK --> PRX
-    SCH --> PRX
-    API & WRK --> VAL
-    API -->|"outbox"| AUR
-    WRK <--> SQS
-    WRK --> EB
-    API & WRK --> S3D
-    SFTP --> S3I --> LMB --> SQS
     APIGW --> API
-    WRK --> BR
-    API & WRK & SCH --> SM
-    API & WRK & GW -.->|"OTel via ADOT"| CW
+    GW -->|"migrated routes"| API
+    GW -.->|"not yet migrated"| LEG
+    GW --> COG
+    API --> AUR
+    API --> VAL
+    API -->|"outbox relay"| SQS
+    SFTP --> S3D
+    S3D --> LMB --> SQS
+    SQS --> WRK
+    WRK --> AUR
+    WRK --> S3D
+    WRK --> EB
+    WRK --> AI
+    SCH --> AUR
+    WRK --> POUT
     LEG --- ORA
-    AUR -. "DMS CDC during migration" .- ORA
-    EB -. "permitted events" .-> LAKE
-    LAKE --> QS
+    ORA -.->|"DMS CDC"| AUR
+    EB -.->|"permitted extracts"| LAKE
 ```
 
 ### 6.1 Containers and run modes

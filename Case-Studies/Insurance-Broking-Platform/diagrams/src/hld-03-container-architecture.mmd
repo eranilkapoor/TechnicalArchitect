@@ -1,0 +1,84 @@
+flowchart TB
+    SPA["Staff browser<br/>React 19 SPA"]
+    PIN["Partners calling in<br/>insurers, banks, PSP webhooks"]
+
+    subgraph EDGE["Edge"]
+        direction LR
+        CF["CloudFront + WAF + Shield"]
+        S3W[("S3: SPA bundle")]
+    end
+
+    subgraph CELL["Regional cell: one AWS region, Multi-AZ"]
+        subgraph IN["Ingress"]
+            direction LR
+            ALB["Application Load Balancer + WAF"]
+            APIGW["API Gateway<br/>partner APIs, mTLS"]
+            SFTP["Transfer Family SFTP"]
+        end
+
+        subgraph ECS["ECS on Fargate, ARM64: one image, four run modes"]
+            direction LR
+            GW["gateway-bff<br/>YARP + OIDC BFF"]
+            API["api<br/>modular monolith<br/>REST, OpenAPI 3.1"]
+            WRK["worker<br/>Wolverine handlers, outbox relay,<br/>Elsa workflows, rendering, adapters"]
+            SCH["scheduler<br/>Hangfire jobs"]
+        end
+
+        subgraph MSG["Messaging"]
+            direction LR
+            LMB["Lambda file parsers"]
+            SQS["SQS + SNS"]
+            EB["EventBridge cell bus"]
+        end
+
+        subgraph DATA["Data"]
+            direction LR
+            AUR[("Aurora PostgreSQL via RDS Proxy<br/>schema per module, RLS")]
+            VAL[("ElastiCache for Valkey")]
+            S3D[("S3 documents and files<br/>Object Lock")]
+        end
+
+        subgraph SVC["Regional services"]
+            direction LR
+            COG["Cognito user pool"]
+            AI["Bedrock + Textract"]
+            XC["Secrets Manager, KMS,<br/>CloudWatch, X-Ray, Grafana"]
+        end
+    end
+
+    POUT["Partners called out<br/>insurer APIs, bank payouts,<br/>PSPs, ERPs, SES, SMS"]
+
+    subgraph LEGACY["Legacy, during migration"]
+        LEG["WinForms over Citrix<br/>+ legacy facade"]
+        ORA[("Oracle")]
+    end
+
+    subgraph GROUP["Group layer, Singapore"]
+        LAKE[("Data lake + Redshift")] --> QS["QuickSight"]
+    end
+
+    SPA --> CF
+    CF --> S3W
+    CF -->|"/bff and /api"| ALB
+    PIN --> APIGW
+    PIN --> SFTP
+    ALB --> GW
+    APIGW --> API
+    GW -->|"migrated routes"| API
+    GW -.->|"not yet migrated"| LEG
+    GW --> COG
+    API --> AUR
+    API --> VAL
+    API -->|"outbox relay"| SQS
+    SFTP --> S3D
+    S3D --> LMB --> SQS
+    SQS --> WRK
+    WRK --> AUR
+    WRK --> S3D
+    WRK --> EB
+    WRK --> AI
+    SCH --> AUR
+    WRK --> POUT
+    LEG --- ORA
+    ORA -.->|"DMS CDC"| AUR
+    EB -.->|"permitted extracts"| LAKE

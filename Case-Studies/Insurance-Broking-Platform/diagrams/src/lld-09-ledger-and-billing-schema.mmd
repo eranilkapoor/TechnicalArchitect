@@ -1,0 +1,112 @@
+erDiagram
+    DEBIT_NOTE {
+        uuid id PK
+        uuid entity_id
+        text debit_note_no UK
+        uuid policy_id
+        int policy_version_no
+        uuid client_id
+        char3 currency
+        numeric premium
+        numeric total_due
+        date due_date
+        text status
+    }
+    TAX_LINE {
+        uuid id PK
+        uuid debit_note_id FK
+        text tax_code
+        numeric rate
+        numeric amount
+    }
+    BROKERAGE_ENTRY {
+        uuid id PK
+        uuid debit_note_id FK
+        uuid insurer_id
+        numeric rate
+        numeric brokerage
+        numeric tax_on_brokerage
+    }
+    RECEIPT {
+        uuid id PK
+        uuid entity_id
+        text receipt_no UK
+        uuid payment_id
+        char3 currency
+        numeric amount
+        date received_on
+        text idempotency_key UK
+    }
+    ALLOCATION {
+        uuid id PK
+        uuid receipt_id FK
+        uuid debit_note_id FK
+        numeric amount
+        uuid allocated_by
+        uuid approved_by
+    }
+    REMITTANCE {
+        uuid id PK
+        uuid entity_id
+        uuid insurer_id
+        char3 currency
+        numeric net_amount
+        text status
+        uuid prepared_by
+        uuid approved_by
+    }
+    REMITTANCE_LINE {
+        uuid id PK
+        uuid remittance_id FK
+        uuid debit_note_id FK
+        numeric gross
+        numeric brokerage_deducted
+        numeric net
+    }
+    JOURNAL {
+        uuid id PK
+        uuid entity_id
+        text journal_no UK
+        text source_type
+        uuid source_id
+        date accounting_date
+        uuid reversal_of FK
+    }
+    JOURNAL_LINE {
+        uuid id PK
+        uuid journal_id FK
+        uuid entity_id
+        text account_code
+        text party_type
+        uuid party_id
+        char3 currency
+        numeric amount_txn
+        numeric amount_functional
+        numeric amount_group
+        uuid fx_rate_id FK
+    }
+    FX_RATE {
+        uuid id PK
+        char3 from_currency
+        char3 to_currency
+        numeric rate
+        date rate_date
+        text source
+    }
+    OUTBOX {
+        uuid id PK
+        text message_type
+        jsonb payload
+        timestamptz created_at
+        timestamptz dispatched_at
+    }
+
+    DEBIT_NOTE ||--o{ TAX_LINE : has
+    DEBIT_NOTE ||--o{ BROKERAGE_ENTRY : earns
+    RECEIPT ||--o{ ALLOCATION : "split into"
+    DEBIT_NOTE ||--o{ ALLOCATION : "settled by"
+    REMITTANCE ||--|{ REMITTANCE_LINE : contains
+    DEBIT_NOTE ||--o{ REMITTANCE_LINE : "paid by"
+    JOURNAL ||--|{ JOURNAL_LINE : "sums to zero"
+    JOURNAL |o--o| JOURNAL : reverses
+    FX_RATE ||--o{ JOURNAL_LINE : converts

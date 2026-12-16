@@ -1,0 +1,16 @@
+flowchart LR
+    subgraph TX["One database transaction"]
+        H["Command handler"] --> DB[("Module tables")]
+        H --> AU[("audit_entry")]
+        H --> OB[("outbox")]
+    end
+    OB --> R["Outbox relay<br/>(Wolverine, in worker)"]
+    R --> SNS["SNS topic per event type"]
+    SNS --> Q1["SQS: accounting.policy-issued"]
+    SNS --> Q2["SQS: claims.policy-issued"]
+    SNS --> Q3["SQS: reporting.policy-issued"]
+    Q1 --> C1["Accounting handler<br/>(inbox dedupe)"]
+    Q2 --> C2["Claims handler"]
+    Q3 --> C3["Reporting projection"]
+    Q1 -. "after N retries" .-> DLQ["DLQ + alarm"]
+    R --> EB["EventBridge (cell bus)<br/>cross-cell allow-list, data lake"]

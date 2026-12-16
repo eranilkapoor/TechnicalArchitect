@@ -1,0 +1,26 @@
+flowchart TB
+    ROOT["Management account<br/>Organizations, Control Tower,<br/>IAM Identity Center"]
+    ROOT --> SEC["Security OU"]
+    ROOT --> INF["Infrastructure OU"]
+    ROOT --> WL["Workloads OU"]
+    ROOT --> SBX["Sandbox OU"]
+
+    SEC --> LOG["log-archive<br/>CloudTrail org trail, Config,<br/>Security Lake"]
+    SEC --> AUD["security-tooling<br/>GuardDuty, Security Hub,<br/>Inspector, Macie, Detective (delegated admin)"]
+    SEC --> BKP["backup<br/>AWS Backup vaults with Vault Lock"]
+
+    INF --> NET["network<br/>Transit Gateway, Direct Connect / VPN,<br/>Route 53, Network Firewall"]
+    INF --> SHR["shared-services<br/>ECR, CI/CD roles, cell directory"]
+
+    WL --> CSG["Cell SG OU"]
+    WL --> CIN["Cell IN OU"]
+    WL --> CAU["Cell AU OU"]
+    WL --> CGRP["Group data OU"]
+
+    CSG --> SGP["sg-prod"]
+    CSG --> SGN["sg-nonprod"]
+    CIN --> INP["in-prod"]
+    CIN --> INN["in-nonprod"]
+    CAU --> AUP["au-prod"]
+    CAU --> AUN["au-nonprod"]
+    CGRP --> GDP["group-data-prod"]

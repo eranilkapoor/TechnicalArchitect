@@ -1,0 +1,124 @@
+classDiagram
+    direction LR
+
+    class Money {
+        <<value object>>
+        +decimal Amount
+        +string Currency
+        +Add(Money other) Money
+        +Multiply(Percentage p) Money
+        +Round(RoundingRule rule) Money
+    }
+
+    class Percentage {
+        <<value object>>
+        +decimal Value
+    }
+
+    class DateRange {
+        <<value object>>
+        +DateOnly Start
+        +DateOnly End
+        +Contains(DateOnly d) bool
+    }
+
+    class Policy {
+        <<aggregate root>>
+        +Guid Id
+        +Guid EntityId
+        +string PolicyNo
+        +Guid ClientId
+        +Guid ProductId
+        +PolicyStatus Status
+        +Issue(PlacementBound e)
+        +RequestEndorsement(EndorsementRequest r) Endorsement
+        +ApplyEndorsement(Endorsement e) PolicyVersion
+        +Cancel(DateOnly effective, CancellationBasis basis)
+        +VersionAsOf(DateOnly validAt, DateTime knownAt) PolicyVersion
+    }
+
+    class PolicyVersion {
+        +int VersionNo
+        +DateRange Period
+        +DateOnly EffectiveFrom
+        +DateTime RecordedAt
+        +DateTime? SupersededAt
+        +Money GrossPremium
+        +JsonDocument RiskDetails
+    }
+
+    class MarketShare {
+        +Guid InsurerId
+        +Percentage Share
+        +Percentage BrokerageRate
+        +bool IsLeader
+    }
+
+    class Endorsement {
+        +Guid Id
+        +string EndorsementNo
+        +EndorsementType Type
+        +DateOnly EffectiveDate
+        +Money PremiumAdjustment
+        +ApprovalStatus Status
+    }
+
+    class DebitNote {
+        <<aggregate root>>
+        +Guid Id
+        +string DebitNoteNo
+        +Guid PolicyId
+        +int PolicyVersionNo
+        +Money Premium
+        +Money TotalDue
+        +DateOnly DueDate
+        +Issue()
+        +Allocate(Money amount, Guid receiptId)
+        +Outstanding() Money
+    }
+
+    class TaxLine {
+        +string TaxCode
+        +Percentage Rate
+        +Money Amount
+    }
+
+    class BrokerageEntry {
+        +Guid InsurerId
+        +Percentage Rate
+        +Money Brokerage
+        +Money TaxOnBrokerage
+    }
+
+    class Journal {
+        <<aggregate root>>
+        +Guid Id
+        +string JournalNo
+        +string SourceType
+        +Guid SourceId
+        +DateOnly AccountingDate
+        +Post()
+        +Reverse() Journal
+    }
+
+    class JournalLine {
+        +string AccountCode
+        +Money AmountTxn
+        +Money AmountFunctional
+        +Money AmountGroup
+        +Guid FxRateId
+    }
+
+    Policy "1" *-- "1..*" PolicyVersion : versions
+    PolicyVersion "1" *-- "1..*" MarketShare : panel
+    Policy "1" o-- "0..*" Endorsement : endorsements
+    Endorsement ..> PolicyVersion : creates
+    DebitNote "1" *-- "0..*" TaxLine
+    DebitNote "1" *-- "1..*" BrokerageEntry
+    DebitNote ..> PolicyVersion : bills
+    Journal "1" *-- "2..*" JournalLine : balanced
+    PolicyVersion ..> Money
+    DebitNote ..> Money
+    JournalLine ..> Money
+    PolicyVersion ..> DateRange
+    MarketShare ..> Percentage

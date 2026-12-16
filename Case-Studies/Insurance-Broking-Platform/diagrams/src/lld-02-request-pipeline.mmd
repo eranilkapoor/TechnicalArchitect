@@ -1,0 +1,20 @@
+flowchart LR
+    REQ(["HTTPS request from SPA<br/>session cookie +<br/>anti-forgery header"])
+
+    BFF["<b>gateway-bff</b><br/>1. Validate session cookie<br/>2. Check anti-forgery token<br/>3. Attach access token,<br/>refresh if needed<br/>4. YARP route match"]
+
+    LEG["Legacy facade<br/>not yet migrated"]
+
+    MW["<b>api middleware, in order</b><br/>1. Forwarded headers, HTTPS, HSTS<br/>2. Correlation ID<br/>3. Exception handler: Problem Details<br/>4. Security headers: CSP, nosniff<br/>5. CORS: own origins only<br/>6. Rate limiter<br/>7. JWT authentication<br/>8. Authorization policies<br/>9. Entity and locale resolution<br/>10. Request logging, PII masked<br/>11. Output cache for master data"]
+
+    CHK["<b>Command checks</b><br/>1. FluentValidation<br/>2. RBAC + ABAC<br/>3. Maker-checker and<br/>segregation of duties<br/>4. Idempotency key<br/>for money-moving calls"]
+
+    UOW["<b>Unit of work</b><br/>1. Begin transaction<br/>2. set_config RLS context<br/>3. Handler loads aggregate,<br/>calls domain methods<br/>4. Collect domain events<br/>5. Write audit + outbox<br/>6. Commit"]
+
+    DB[("Aurora PostgreSQL<br/>via RDS Proxy")]
+    RESP(["Response<br/>DTO + ETag or<br/>Problem Details"])
+
+    REQ --> BFF
+    BFF -->|"legacy route"| LEG
+    BFF -->|"migrated route"| MW --> CHK --> UOW --> RESP
+    UOW <-->|"one transaction"| DB

@@ -1,0 +1,8 @@
+flowchart LR
+    T["Token claims:<br/>user, entities, roles"] --> P["Permission set<br/>(from DB, cached)"]
+    P --> R["RBAC:<br/>role → permissions"]
+    P --> A["ABAC:<br/>entity, branch, line of business,<br/>portfolio, approval limit"]
+    R & A --> D{"ASP.NET Core<br/>policy decision"}
+    D --> MC["Maker-checker and<br/>segregation of duties rules"]
+    D --> RLS["PostgreSQL RLS<br/>(entity)"]
+    D --> QF["EF Core query filters<br/>(branch, portfolio)"]

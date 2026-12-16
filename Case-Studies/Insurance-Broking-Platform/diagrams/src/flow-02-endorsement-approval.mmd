@@ -1,0 +1,19 @@
+sequenceDiagram
+    autonumber
+    actor AM as Account Manager
+    actor AP as Approver
+    participant PA as Policy module
+    participant WF as Elsa workflow
+    participant ACC as Accounting
+    participant N as Notifications
+
+    AM->>PA: Request endorsement (add location, +premium)
+    PA->>PA: Validate (within policy period, product rules)
+    PA->>WF: Start EndorsementApproval (amount, limit)
+    WF->>N: Task to approver (in-app + email)
+    AP->>WF: Approve (re-authentication required)
+    WF->>WF: Check segregation of duties (requester ≠ approver)
+    WF->>PA: Approved
+    PA->>PA: New PolicyVersion (effective-dated)
+    PA-->>ACC: EndorsementApproved (additional premium)
+    ACC->>ACC: Additional debit note and postings

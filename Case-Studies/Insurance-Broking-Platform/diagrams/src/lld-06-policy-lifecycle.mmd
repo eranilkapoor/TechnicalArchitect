@@ -1,0 +1,28 @@
+stateDiagram-v2
+    direction LR
+    [*] --> Submission: Risk captured
+    Submission --> InMarket: Sent to insurers
+    InMarket --> Quoted: Quotes received
+    Quoted --> InMarket: Re-broke / more markets
+    Quoted --> NotTakenUp: Client declines
+    Quoted --> Bound: Client accepts, panel complete
+    Bound --> Issued: Policy documents and debit note issued
+
+    state Issued {
+        [*] --> InForce
+        InForce --> EndorsementPending: Change requested
+        EndorsementPending --> InForce: Approved (new version)
+        EndorsementPending --> InForce: Rejected
+        InForce --> Lapsed: Premium warranty breached
+        Lapsed --> InForce: Reinstated
+    }
+
+    Issued --> Cancelled: Cancellation (short-period or pro-rata refund)
+    Issued --> Expired: Period ends
+    Expired --> RenewalDue: 90 / 60 / 30 days before
+    Issued --> RenewalDue: Renewal cycle starts
+    RenewalDue --> Submission: Renewal submission
+    RenewalDue --> NotRenewed: Client leaves
+    NotTakenUp --> [*]
+    Cancelled --> [*]
+    NotRenewed --> [*]

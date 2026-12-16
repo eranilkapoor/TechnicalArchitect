@@ -1,0 +1,26 @@
+sequenceDiagram
+    autonumber
+    participant INS as Insurer
+    participant SFTP as Transfer Family (SFTP)
+    participant S3 as S3 files-inbound
+    participant GD as GuardDuty Malware Protection
+    participant L as Lambda file parser
+    participant Q as SQS
+    participant W as worker
+    participant BRK as Brokerage module
+    actor AE as Accounts Executive
+
+    INS->>SFTP: Upload statement or bordereau (CSV, Excel, fixed-width)
+    SFTP->>S3: Write object (KMS encrypted)
+    S3->>GD: Scan on upload
+    GD-->>L: Scan result: clean
+    L->>L: Detect insurer and format from path and mapping config
+    L->>S3: Write normalised JSON lines
+    L->>Q: InsurerStatementReceived
+    Q->>W: Deliver message
+    W->>BRK: Import statement lines (idempotent per file hash)
+    BRK->>BRK: Match lines to expected brokerage in ledger
+    BRK-->>AE: Exceptions queue: unmatched, short-paid, unknown policy
+    AE->>BRK: Resolve exceptions
+    BRK-->>W: BrokerageReconciled (outbox)
+    Note over GD,L: Infected files are quarantined and the insurer is notified

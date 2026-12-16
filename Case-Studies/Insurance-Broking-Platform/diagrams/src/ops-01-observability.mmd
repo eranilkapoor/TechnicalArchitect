@@ -1,0 +1,22 @@
+flowchart LR
+    subgraph App["ECS tasks and Lambda"]
+        SL["Serilog JSON logs<br/>(PII masking enricher)"]
+        OT["OpenTelemetry SDK<br/>traces + metrics"]
+    end
+    ADOT["ADOT collector<br/>(sidecar)"]
+    CWL["CloudWatch Logs"]
+    XR["X-Ray / Application Signals"]
+    AMP["Managed Prometheus"]
+    AMG["Managed Grafana<br/>per cell + regional ops view"]
+    ALM["CloudWatch alarms"]
+    SNS["SNS"]
+    ONC["Incident Manager / PagerDuty,<br/>Teams / Slack"]
+    S3A[("S3 log archive<br/>per country retention")]
+
+    SL --> CWL
+    OT --> ADOT --> XR & AMP
+    CWL --> AMG
+    XR --> AMG
+    AMP --> AMG
+    CWL --> S3A
+    CWL & AMP --> ALM --> SNS --> ONC

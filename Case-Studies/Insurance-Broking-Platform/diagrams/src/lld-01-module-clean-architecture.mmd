@@ -1,0 +1,13 @@
+flowchart TB
+    subgraph M["Module (for example Policy Administration)"]
+        A["API layer<br/>Minimal API endpoints, DTOs,<br/>OpenAPI metadata, versioning"]
+        B["Application layer<br/>commands and queries (CQRS-lite),<br/>FluentValidation, authorization,<br/>transactions, outbox"]
+        C["Domain layer<br/>entities, value objects (Money, Percentage),<br/>domain rules and events.<br/>No framework code."]
+        D["Infrastructure layer<br/>EF Core mappings, Dapper queries,<br/>adapters (insurers, banks, SES)"]
+        K["Contracts<br/>public interfaces, integration events"]
+    end
+    A --> B --> C
+    D --> B
+    D --> C
+    B --> K
+    O["Other modules"] -->|"only via"| K

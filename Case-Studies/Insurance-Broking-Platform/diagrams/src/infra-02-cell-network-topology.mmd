@@ -1,0 +1,29 @@
+flowchart TB
+    subgraph VPC["Cell VPC (3 Availability Zones)"]
+        subgraph PUB["Public subnets"]
+            ALB["ALB + WAF"]
+            NAT["NAT gateways"]
+        end
+        subgraph APP["Private app subnets"]
+            ECS["ECS Fargate tasks<br/>gateway-bff, api, worker, scheduler"]
+            LMB["Lambda (VPC)"]
+        end
+        subgraph DATA["Isolated data subnets (no internet route)"]
+            AUR[("Aurora writer / readers")]
+            PRX["RDS Proxy"]
+            VAL[("Valkey")]
+        end
+        VPCE["VPC endpoints / PrivateLink:<br/>S3, SQS, SNS, Secrets Manager, KMS,<br/>ECR, CloudWatch, Bedrock, Textract, STS"]
+        NFW["AWS Network Firewall<br/>egress allow-list (insurers, banks, PSPs)"]
+    end
+    TGW["Transit Gateway"]
+    OFF["Country offices<br/>Direct Connect / Site-to-Site VPN"]
+    VA["AWS Verified Access<br/>admin and support tools"]
+
+    ALB --> ECS
+    ECS --> PRX --> AUR
+    ECS --> VAL
+    ECS --> VPCE
+    ECS --> NFW --> NAT
+    VPC --- TGW --- OFF
+    VA --> ECS

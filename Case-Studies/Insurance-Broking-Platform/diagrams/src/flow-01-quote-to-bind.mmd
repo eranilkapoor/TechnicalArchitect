@@ -1,0 +1,38 @@
+sequenceDiagram
+    autonumber
+    actor BE as Broking Executive
+    participant UI as React SPA
+    participant GW as gateway-bff
+    participant PL as Placement module
+    participant CRM as Client & CRM
+    participant WK as worker
+    participant INS as Insurer adapters
+    participant AI as AI gateway (Bedrock)
+    participant PA as Policy module
+    participant ACC as Accounting module
+    participant DOC as Documents
+
+    BE->>UI: Create submission for client risk
+    UI->>GW: POST /api/v1/submissions
+    GW->>PL: Command (user, entity, locale)
+    PL->>CRM: IsKycValid(clientId) via Contracts
+    CRM-->>PL: Valid
+    PL-->>UI: 201 Submission created
+    BE->>UI: Approach market (3 insurers)
+    PL->>WK: SubmissionSentToMarket (outbox)
+    WK->>DOC: Render placement slip (QuestPDF)
+    WK->>INS: Send via API / SFTP / email
+    INS-->>WK: Quotes back (API or email with PDF)
+    WK->>AI: Extract quote fields (Textract + Claude)
+    AI-->>WK: Structured quote with confidence
+    WK->>PL: QuoteReceived (draft, needs confirmation)
+    BE->>UI: Confirm values, compare quotes, select panel
+    UI->>GW: POST /api/v1/placements/{id}/bind (Idempotency-Key)
+    GW->>PL: Bind (maker-checker if above limit)
+    PL-->>PA: PlacementBound (outbox → SQS)
+    PA->>PA: Create Policy + Version 1
+    PA-->>ACC: PolicyIssued
+    ACC->>ACC: Debit note, tax lines, journal postings
+    ACC-->>DOC: DebitNoteIssued
+    DOC->>DOC: Render schedule + debit note, store in S3 (Object Lock)
+    DOC-->>BE: In-app notification: documents ready

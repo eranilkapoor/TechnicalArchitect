@@ -1,0 +1,14 @@
+sequenceDiagram
+    autonumber
+    participant SCH as Hangfire (entity time zone)
+    participant PA as Policy module
+    participant PL as Placement
+    participant N as Notifications
+    participant AI as AI gateway
+
+    SCH->>PA: Daily 02:00 local: find policies expiring in 90/60/30 days
+    PA-->>PL: RenewalDue (batch, idempotent per policy and cycle)
+    PL->>PL: Create renewal submission (copy risk, prior terms)
+    PL->>AI: Renewal risk score and coverage gap hints (optional)
+    PL->>N: Task to account manager + renewal notice to client
+    Note over SCH,N: Target: monthly renewal batch under 30 minutes per entity

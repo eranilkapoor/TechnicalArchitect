@@ -1,0 +1,30 @@
+erDiagram
+    LEGAL_ENTITY ||--o{ BRANCH : has
+    LEGAL_ENTITY ||--o{ CLIENT : "home entity of"
+    CLIENT_GROUP ||--o{ CLIENT : groups
+    CLIENT ||--o{ CONTACT : has
+    CLIENT ||--o{ KYC_RECORD : has
+    CLIENT ||--o{ RISK : owns
+    RISK ||--o{ SUBMISSION : "placed via"
+    SUBMISSION ||--o{ QUOTE : receives
+    INSURER ||--o{ QUOTE : offers
+    SUBMISSION ||--o| PLACEMENT : "bound as"
+    PLACEMENT ||--o{ MARKET_SHARE : "co-insurance panel"
+    INSURER ||--o{ MARKET_SHARE : "takes share"
+    PLACEMENT ||--|| POLICY : creates
+    POLICY ||--|{ POLICY_VERSION : "versioned by"
+    POLICY_VERSION ||--o| ENDORSEMENT : "created by"
+    POLICY_VERSION ||--o{ DEBIT_NOTE : bills
+    DEBIT_NOTE ||--o{ TAX_LINE : includes
+    DEBIT_NOTE ||--o{ BROKERAGE_ENTRY : earns
+    RECEIPT ||--o{ ALLOCATION : "allocated by"
+    ALLOCATION }o--|| DEBIT_NOTE : settles
+    REMITTANCE ||--o{ REMITTANCE_LINE : contains
+    REMITTANCE_LINE }o--|| DEBIT_NOTE : pays
+    INSURER ||--o{ REMITTANCE : receives
+    POLICY ||--o{ CLAIM : "claimed under"
+    CLAIM ||--o{ CLAIM_PAYMENT : settles
+    JOURNAL ||--|{ JOURNAL_LINE : "balanced lines"
+    FX_RATE ||--o{ JOURNAL_LINE : "converts"
+    DOCUMENT }o--o| POLICY : "attached to"
+    DOCUMENT }o--o| CLAIM : "attached to"
