@@ -1,0 +1,449 @@
+openapi: 3.0.3
+info:
+  title: Travel Management CRM API
+  version: "1.0.0"
+  description: |
+    Phase-wise API covering MVP → Core Expansion → Differentiators → Scale.
+    Date generated: 2025-08-26
+servers:
+  - url: https://api.travelcrm.example.com/v1
+    description: Production
+  - url: https://staging.travelcrm.example.com/v1
+    description: Staging
+tags:
+  - name: auth
+  - name: users
+  - name: partners
+  - name: roles
+  - name: leads
+  - name: customers
+  - name: vendors
+  - name: destinations
+  - name: hotels
+  - name: activities
+  - name: bookings
+  - name: itineraries
+  - name: offers
+  - name: invoices
+  - name: payments
+  - name: transactions
+  - name: reports
+  - name: files
+  - name: notifications
+  - name: integrations
+  - name: settings
+security:
+  - bearerAuth: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    PageParam:
+      in: query
+      name: page
+      schema: { type: integer, minimum: 1, default: 1 }
+    LimitParam:
+      in: query
+      name: limit
+      schema: { type: integer, minimum: 1, maximum: 200, default: 20 }
+    SortParam:
+      in: query
+      name: sort
+      schema: { type: string, example: "-createdAt" }
+    SearchParam:
+      in: query
+      name: q
+      schema: { type: string, description: "Free text search" }
+  schemas:
+    ApiResponse:
+      type: object
+      properties:
+        success: { type: boolean }
+        message: { type: string }
+        data: { }
+    Pagination:
+      type: object
+      properties:
+        page: { type: integer }
+        limit: { type: integer }
+        total: { type: integer }
+    User:
+      type: object
+      required: [id, email, roleId, partnerId]
+      properties:
+        id: { type: string, format: uuid }
+        partnerId: { type: string, format: uuid, nullable: true }
+        roleId: { type: string, format: uuid }
+        name: { type: string }
+        email: { type: string, format: email }
+        phone: { type: string }
+        status: { type: string, enum: ["active","invited","disabled"], default: "active" }
+        createdAt: { type: string, format: date-time }
+    Role:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string, example: "admin" }
+        permissions: { type: array, items: { type: string } }
+    Partner:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        domain: { type: string }
+        country: { type: string }
+        currency: { type: string }
+        status: { type: string, enum: ["active","suspended"] }
+    Lead:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        partnerId: { type: string, format: uuid }
+        ownerId: { type: string, format: uuid }
+        source: { type: string, enum: ["web","referral","walkin","import","api"] }
+        name: { type: string }
+        email: { type: string, format: email }
+        phone: { type: string }
+        status: { type: string, enum: ["new","in_progress","won","lost"] }
+        notes: { type: string }
+        tags: { type: array, items: { type: string } }
+        createdAt: { type: string, format: date-time }
+    Customer:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        partnerId: { type: string, format: uuid }
+        name: { type: string }
+        email: { type: string, format: email }
+        phone: { type: string }
+        passportNo: { type: string }
+        dob: { type: string, format: date }
+        gstin: { type: string }
+    Vendor:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        partnerId: { type: string, format: uuid }
+        type: { type: string, enum: ["hotel","transport","activity","agent","other"] }
+        name: { type: string }
+        email: { type: string }
+        phone: { type: string }
+        country: { type: string }
+        city: { type: string }
+        taxId: { type: string }
+        rating: { type: number, format: float }
+    Destination:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        country: { type: string }
+        region: { type: string }
+        description: { type: string }
+    Hotel:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        vendorId: { type: string, format: uuid }
+        name: { type: string }
+        destinationId: { type: string, format: uuid }
+        stars: { type: integer, minimum: 1, maximum: 5 }
+        address: { type: string }
+    Activity:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        vendorId: { type: string, format: uuid }
+        destinationId: { type: string, format: uuid }
+        name: { type: string }
+        category: { type: string }
+        priceFrom: { type: number }
+    ItineraryDay:
+      type: object
+      properties:
+        day: { type: integer }
+        date: { type: string, format: date }
+        title: { type: string }
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              type: { type: string, enum: ["hotel","activity","transport","note"] }
+              refId: { type: string }
+              description: { type: string }
+              startTime: { type: string }
+              endTime: { type: string }
+    Itinerary:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        partnerId: { type: string, format: uuid }
+        customerId: { type: string, format: uuid }
+        title: { type: string }
+        destinationIds: { type: array, items: { type: string, format: uuid } }
+        days: { type: array, items: { $ref: "#/components/schemas/ItineraryDay" } }
+        notes: { type: string }
+        totalPrice: { type: number }
+        currency: { type: string }
+    Booking:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        partnerId: { type: string, format: uuid }
+        customerId: { type: string, format: uuid }
+        itineraryId: { type: string, format: uuid, nullable: true }
+        type: { type: string, enum: ["hotel","flight","activity","package","custom"] }
+        status: { type: string, enum: ["pending","confirmed","cancelled","completed"] }
+        vendorId: { type: string, format: uuid, nullable: true }
+        checkIn: { type: string, format: date, nullable: true }
+        checkOut: { type: string, format: date, nullable: true }
+        quantity: { type: integer, default: 1 }
+        currency: { type: string }
+        grossAmount: { type: number }
+        taxAmount: { type: number }
+        netAmount: { type: number }
+    Invoice:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        partnerId: { type: string, format: uuid }
+        bookingId: { type: string, format: uuid }
+        number: { type: string }
+        date: { type: string, format: date }
+        dueDate: { type: string, format: date }
+        subtotal: { type: number }
+        tax: { type: number }
+        total: { type: number }
+        currency: { type: string }
+        status: { type: string, enum: ["draft","issued","paid","void"] }
+        gst:
+          type: object
+          properties:
+            gstin: { type: string }
+            cgst: { type: number }
+            sgst: { type: number }
+            igst: { type: number }
+    Payment:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        invoiceId: { type: string, format: uuid }
+        method: { type: string, enum: ["upi","card","netbanking","paypal","stripe","cash","cheque"] }
+        amount: { type: number }
+        currency: { type: string }
+        status: { type: string, enum: ["initiated","success","failed","refunded"] }
+        gatewayTxnId: { type: string }
+        createdAt: { type: string, format: date-time }
+    Offer:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        code: { type: string }
+        title: { type: string }
+        description: { type: string }
+        discountType: { type: string, enum: ["flat","percent"] }
+        discountValue: { type: number }
+        validFrom: { type: string, format: date }
+        validTo: { type: string, format: date }
+        partnerId: { type: string, format: uuid, nullable: true }
+paths:
+  /auth/login:
+    post:
+      tags: [auth]
+      summary: Email/password login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string, format: password }
+      responses:
+        "200":
+          description: Logged in
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token: { type: string }
+                  user: { $ref: "#/components/schemas/User" }
+  /auth/refresh:
+    post:
+      tags: [auth]
+      summary: Refresh JWT
+      responses:
+        "200":
+          description: OK
+  /users:
+    get:
+      tags: [users]
+      summary: List users
+      parameters: [{ $ref: "#/components/parameters/PageParam" }, { $ref: "#/components/parameters/LimitParam" }, { $ref: "#/components/parameters/SearchParam" }]
+      responses:
+        "200":
+          description: OK
+    post:
+      tags: [users]
+      summary: Create user
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/User" } } }
+      responses: { "201": { description: Created } }
+  /users/{id}:
+    get:
+      tags: [users]
+      summary: Get user by id
+      responses: { "200": { description: OK } }
+    patch:
+      tags: [users]
+      summary: Update user
+      responses: { "200": { description: OK } }
+    delete:
+      tags: [users]
+      summary: Delete user
+      responses: { "204": { description: No Content } }
+  /partners:
+    get: { tags: [partners], summary: List partners, responses: { "200": { description: OK } } }
+    post: { tags: [partners], summary: Create partner, responses: { "201": { description: Created } } }
+  /leads:
+    get:
+      tags: [leads]
+      summary: List leads
+      parameters:
+        - { $ref: "#/components/parameters/PageParam" }
+        - { $ref: "#/components/parameters/LimitParam" }
+        - in: query
+          name: status
+          schema: { type: string }
+      responses: { "200": { description: OK } }
+    post:
+      tags: [leads]
+      summary: Create lead
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/Lead" } } }
+      responses: { "201": { description: Created } }
+  /leads/{id}:
+    get: { tags: [leads], summary: Get lead, responses: { "200": { description: OK } } }
+    patch: { tags: [leads], summary: Update lead, responses: { "200": { description: OK } } }
+    delete: { tags: [leads], summary: Delete lead, responses: { "204": { description: No Content } } }
+  /customers:
+    get: { tags: [customers], summary: List customers, responses: { "200": { description: OK } } }
+    post: { tags: [customers], summary: Create customer, responses: { "201": { description: Created } } }
+  /vendors:
+    get: { tags: [vendors], summary: List vendors, responses: { "200": { description: OK } } }
+    post: { tags: [vendors], summary: Create vendor, responses: { "201": { description: Created } } }
+  /destinations:
+    get: { tags: [destinations], summary: List destinations, responses: { "200": { description: OK } } }
+    post: { tags: [destinations], summary: Create destination, responses: { "201": { description: Created } } }
+  /hotels:
+    get: { tags: [hotels], summary: List hotels, responses: { "200": { description: OK } } }
+    post: { tags: [hotels], summary: Create hotel, responses: { "201": { description: Created } } }
+  /activities:
+    get: { tags: [activities], summary: List activities, responses: { "200": { description: OK } } }
+    post: { tags: [activities], summary: Create activity, responses: { "201": { description: Created } } }
+  /itineraries:
+    get: { tags: [itineraries], summary: List itineraries, responses: { "200": { description: OK } } }
+    post:
+      tags: [itineraries]
+      summary: Create itinerary
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/Itinerary" } } }
+      responses: { "201": { description: Created } }
+  /bookings:
+    get: { tags: [bookings], summary: List bookings, responses: { "200": { description: OK } } }
+    post:
+      tags: [bookings]
+      summary: Create booking
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/Booking" } } }
+      responses: { "201": { description: Created } }
+  /bookings/{id}/confirm:
+    post: { tags: [bookings], summary: Confirm a booking, responses: { "200": { description: OK } } }
+  /invoices:
+    get: { tags: [invoices], summary: List invoices, responses: { "200": { description: OK } } }
+    post:
+      tags: [invoices]
+      summary: Create invoice
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/Invoice" } } }
+      responses: { "201": { description: Created } }
+  /payments:
+    post:
+      tags: [payments]
+      summary: Initiate payment (gateway)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [invoiceId, method, amount, currency]
+              properties:
+                invoiceId: { type: string, format: uuid }
+                method: { type: string }
+                amount: { type: number }
+                currency: { type: string }
+      responses: { "201": { description: Initiated } }
+  /payments/webhook/{provider}:
+    post: { tags: [payments], summary: Payment gateway webhook, responses: { "200": { description: OK } } }
+  /offers:
+    get: { tags: [offers], summary: List offers, responses: { "200": { description: OK } } }
+    post: { tags: [offers], summary: Create offer, responses: { "201": { description: Created } } }
+  /reports/sales:
+    get:
+      tags: [reports]
+      summary: Sales report
+      parameters:
+        - in: query
+          name: from
+          schema: { type: string, format: date }
+        - in: query
+          name: to
+          schema: { type: string, format: date }
+      responses: { "200": { description: OK } }
+  /files/upload:
+    post:
+      tags: [files]
+      summary: Upload file (S3)
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file: { type: string, format: binary }
+      responses: { "201": { description: Uploaded } }
+  /notifications:
+    post:
+      tags: [notifications]
+      summary: Send notification (email/whatsapp/sms)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                channel: { type: string, enum: ["email","sms","whatsapp","push"] }
+                to: { type: string }
+                templateId: { type: string }
+                vars: { type: object }
+      responses: { "202": { description: Accepted } }
+  /integrations/providers:
+    get: { tags: [integrations], summary: List travel API providers, responses: { "200": { description: OK } } }
+  /settings:
+    get: { tags: [settings], summary: Get org settings, responses: { "200": { description: OK } } }
+    patch: { tags: [settings], summary: Update org settings, responses: { "200": { description: OK } } }
