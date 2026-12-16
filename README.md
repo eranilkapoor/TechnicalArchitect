@@ -11,6 +11,9 @@ This roadmap assumes you're already a working developer. Build these foundations
 
 ## Files in This Folder
 
+### Solution Architect Study Guide
+* [Solution Architect Study Guide](Solution-Architect-Study-Guide/README.md) — complete, stack-agnostic guide in 20 chapters (role, fundamentals, styles and patterns, DDD, system design, data, integration, cloud, security, reliability, DevOps, AI, frontend, documentation, strategy, migration, katas, interviews, certifications, competency matrix) plus [templates](Solution-Architect-Study-Guide/templates/) for ADRs, solution design documents, NFRs, reviews, threat models, RFCs and vendor evaluations
+
 ### Reference Topics
 * [Circuit Breaker Patterns](Circuit-Breaker-Patterns.md)
 * [Difference Between React & Angular](Difference-Between-React-Angular.md)
