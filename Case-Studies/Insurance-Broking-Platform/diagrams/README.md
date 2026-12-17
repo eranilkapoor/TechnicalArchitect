@@ -1,6 +1,6 @@
 # Diagram gallery: Insurance Broking Platform (APAC)
 
-Rendered diagrams for the [technical architecture](../Technical-Architecture.md) and the [target tech stack](../Target-Tech-Stack.md). Each diagram comes in three forms:
+Rendered diagrams for the [technical architecture](../Technical-Architecture.md), the [target tech stack](../Target-Tech-Stack.md) and the [tech stack by layer](../Tech-Stack-by-Layer.md). Each diagram comes in three forms:
 
 - `png/`: high-resolution images for slides and documents
 - `svg/`: scalable vector images for the web and for zooming
@@ -12,7 +12,7 @@ Click any image to open it at full size.
 
 | Group | Diagrams |
 | --- | --- |
-| [High-level design](#high-level-design) | Layered architecture, system context, value chain, containers, module context map, regional cells, AI gateway |
+| [High-level design](#high-level-design) | Layered architecture, system context, value chain, containers, module context map, regional cells, AI gateway, tech stack by layer |
 | [Low-level design](#low-level-design) | Module internals, request pipeline, entity model, event delivery, domain classes, state machines, ledger schema |
 | [Data](#data) | Data lifecycle |
 | [Business flows](#business-flows) | Quote to bind, endorsement, receipt to remittance, renewal, insurer file import |
@@ -80,6 +80,14 @@ How business modules use Bedrock and Textract through one gateway with residency
 [![AI gateway](png/hld-06-ai-gateway.png)](png/hld-06-ai-gateway.png)
 
 [SVG](svg/hld-06-ai-gateway.svg) · [Source](src/hld-06-ai-gateway.mmd)
+
+### HLD-07 Tech stack by layer
+
+The primary technology choices arranged in 12 layers: seven on the request path (UI to AI) and five supporting layers. Details in [Tech stack by layer](../Tech-Stack-by-Layer.md).
+
+[![Tech stack by layer](png/hld-07-tech-stack-by-layer.png)](png/hld-07-tech-stack-by-layer.png)
+
+[SVG](svg/hld-07-tech-stack-by-layer.svg) · [Source](src/hld-07-tech-stack-by-layer.mmd)
 
 ---
 

@@ -1,0 +1,102 @@
+block-beta
+    columns 1
+
+    block:l1
+        columns 6
+        h1["1. Presentation (UI)"]
+        a1["React 19 + TypeScript<br/>Vite"]
+        a2["MUI v7<br/>AG Grid / MUI X"]
+        a3["TanStack Query + Router<br/>Zustand"]
+        a4["React Hook Form + Zod<br/>i18next"]
+        a5["S3 + CloudFront<br/>hosting"]
+    end
+
+    block:l2
+        columns 6
+        h2["2. Edge and API gateway"]
+        b1["CloudFront<br/>WAF + Shield"]
+        b2["Application<br/>Load Balancer"]
+        b3["YARP<br/>strangler routing"]
+        b4["ASP.NET Core BFF<br/>session cookie"]
+        b5["API Gateway<br/>partner APIs"]
+    end
+
+    block:l3
+        columns 6
+        h3["3. Application (backend)"]
+        c1[".NET 10 LTS, C# 14<br/>modular monolith"]
+        c2["Clean Architecture<br/>Wolverine handlers"]
+        c3["FluentValidation<br/>rules as master data"]
+        c4["Elsa Workflows 3<br/>Hangfire jobs"]
+        c5["Polly v8 resilience<br/>QuestPDF, ClosedXML"]
+    end
+
+    block:l4
+        columns 6
+        h4["4. Integration and messaging"]
+        d1["Outbox + Wolverine<br/>SQS + SNS"]
+        d2["EventBridge<br/>cross-cell events"]
+        d3["Insurer, bank, ERP<br/>adapters, ACORD"]
+        d4["Adyen / Stripe<br/>local rails, bank APIs"]
+        d5["Transfer Family SFTP<br/>SES, End User Messaging"]
+    end
+
+    block:l5
+        columns 6
+        h5["5. Data"]
+        e1[("Aurora PostgreSQL<br/>schema per module, RLS")]
+        e2[("EF Core 10 + Dapper<br/>double-entry ledger")]
+        e3[("ElastiCache Valkey<br/>HybridCache")]
+        e4[("S3 + Object Lock<br/>Textract OCR")]
+        e5[("PostgreSQL FTS<br/>OpenSearch option")]
+    end
+
+    block:l6
+        columns 6
+        h6["6. Analytics and reporting"]
+        f1["Aurora read replicas<br/>reporting schema"]
+        f2["QuickSight<br/>embedded MIS"]
+        f3["Bold Reports<br/>statutory reports"]
+        f4["S3 lake, Glue, Athena<br/>Lake Formation"]
+        f5["Redshift Serverless<br/>group warehouse"]
+    end
+
+    block:l7
+        columns 6
+        h7["7. AI"]
+        g1["Amazon Bedrock<br/>Claude, in-region"]
+        g2["Microsoft.Extensions.AI<br/>provider abstraction"]
+        g3["pgvector / Bedrock<br/>Knowledge Bases"]
+        g4["Bedrock Guardrails<br/>human confirmation"]
+        g5["Extraction, triage,<br/>quote compare, Q&A"]
+    end
+
+    block:x
+        columns 6
+        hx["Supporting layers<br/>(used by every layer)"]
+        x1["8. Identity and access<br/>Cognito per cell, OIDC + PKCE,<br/>RBAC + ABAC, maker-checker,<br/>row-level security"]
+        x2["9. Security and compliance<br/>Control Tower, SCPs, KMS,<br/>Secrets Manager, GuardDuty,<br/>Security Hub, Macie, ASVS L2"]
+        x3["10. Observability<br/>OpenTelemetry (ADOT),<br/>Serilog, CloudWatch, X-Ray,<br/>Managed Grafana, audit tables"]
+        x4["11. Infrastructure<br/>ECS on Fargate, Graviton,<br/>regional cells, Multi-AZ,<br/>ECR, AppConfig, FinOps"]
+        x5["12. DevOps and quality<br/>GitHub Actions, Terraform,<br/>xUnit, Testcontainers, Playwright,<br/>k6, SonarQube, AWS Backup"]
+    end
+
+    classDef head fill:#1f3b63,stroke:#1f3b63,color:#ffffff
+    classDef ui fill:#eef0fb,stroke:#5b62a9
+    classDef edge fill:#e6f4f1,stroke:#3c8c7c
+    classDef app fill:#fff4e0,stroke:#c98a1e
+    classDef integ fill:#e9f6e9,stroke:#4f9a4f
+    classDef data fill:#fdecec,stroke:#b85454
+    classDef anal fill:#e8f1fb,stroke:#5b7aa9
+    classDef ai fill:#f3ecfa,stroke:#8a5bb0
+    classDef xcut fill:#f2f2f2,stroke:#777777
+
+    class h1,h2,h3,h4,h5,h6,h7,hx head
+    class a1,a2,a3,a4,a5 ui
+    class b1,b2,b3,b4,b5 edge
+    class c1,c2,c3,c4,c5 app
+    class d1,d2,d3,d4,d5 integ
+    class e1,e2,e3,e4,e5 data
+    class f1,f2,f3,f4,f5 anal
+    class g1,g2,g3,g4,g5 ai
+    class x1,x2,x3,x4,x5 xcut

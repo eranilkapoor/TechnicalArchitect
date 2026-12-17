@@ -4,7 +4,7 @@
 | --- | --- |
 | **Status** | Draft for architecture review |
 | **Date** | 16 Dec 2026 |
-| **Based on** | [Target tech stack for the modernized insurance broking platform](Target-Tech-Stack.md) |
+| **Based on** | [Target tech stack for the modernized insurance broking platform](Target-Tech-Stack.md) (same choices arranged by layer: [Tech stack by layer](Tech-Stack-by-Layer.md)) |
 | **Scope** | Replacement of the 25-year-old WinForms / .NET Framework / Oracle desktop platform (delivered over Citrix) with a web-based, multi-country, cloud-native platform on AWS |
 
 > Rendered images (PNG and SVG) of every diagram, plus extra low-level diagrams, are in the [diagram gallery](diagrams/README.md).

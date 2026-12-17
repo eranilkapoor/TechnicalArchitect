@@ -2,6 +2,8 @@
 
 Dec 16, 2026 · @Anil
 
+> Converted from the original Word document, kept in [source/Target-Tech-Stack.docx](source/Target-Tech-Stack.docx). The same choices arranged by architecture layer (UI, edge, backend, integration, data, analytics, AI, identity, security, observability, infrastructure, DevOps) are in [Tech stack by layer](Tech-Stack-by-Layer.md).
+
 ## Summary and guiding principles
 
 **The recommended target is a web-based modular monolith on .NET 10 LTS (ASP.NET Core) with a React + TypeScript frontend, Amazon Aurora PostgreSQL as the database, Amazon Cognito (or Keycloak) for single sign-on, and AWS as the cloud, deployed as one codebase into several AWS Asia Pacific regions so each country's data stays where its regulator expects.** Every layer below has one primary choice and one alternate, with the reason for each.

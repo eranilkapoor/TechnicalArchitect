@@ -111,7 +111,7 @@ Pre-scale and load-test; static content via CDN; queue-based answer submission w
 
 | Case study | What to study |
 | --- | --- |
-| [Insurance broking platform (APAC)](../Case-Studies/Insurance-Broking-Platform/Technical-Architecture.md) | A complete enterprise architecture: modular monolith, regional cells for data residency, ledger design, security, DR, migration roadmap, with [32 diagrams](../Case-Studies/Insurance-Broking-Platform/diagrams/README.md) and a [target tech stack](../Case-Studies/Insurance-Broking-Platform/Target-Tech-Stack.md) |
+| [Insurance broking platform (APAC)](../Case-Studies/Insurance-Broking-Platform/Technical-Architecture.md) | A complete enterprise architecture: modular monolith, regional cells for data residency, ledger design, security, DR, migration roadmap, with [33 diagrams](../Case-Studies/Insurance-Broking-Platform/diagrams/README.md) a [target tech stack](../Case-Studies/Insurance-Broking-Platform/Target-Tech-Stack.md) and the [tech stack by layer](../Case-Studies/Insurance-Broking-Platform/Tech-Stack-by-Layer.md) |
 | [Travel CRM](../Case-Studies/Travel-CRM/README.md) | Multi-tenant CRM with a business plan, OpenAPI spec and SQL schema |
 | [E-commerce ERP and CRM](../Case-Studies/E-commerce-ERP-CRM.md) | Multi-vendor marketplace combining ERP and CRM modules |
 | [Stock trading app](../Case-Studies/Zerodha-like-Stock-Trading-App.md) | Low-latency, regulated trading platform plan |
