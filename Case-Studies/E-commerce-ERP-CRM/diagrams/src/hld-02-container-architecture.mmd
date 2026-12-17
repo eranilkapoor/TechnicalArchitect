@@ -1,0 +1,80 @@
+flowchart TB
+    subgraph Clients["Channels"]
+        direction LR
+        SF["Storefront<br/>Next.js 16"]
+        APP["Shopper app<br/>Expo"]
+        SC["Seller center<br/>React SPA"]
+        ADM["Admin and ERP console<br/>React SPA"]
+        POSC["POS PWA<br/>offline-first"]
+    end
+
+    subgraph Edge["Edge"]
+        direction LR
+        CF["CloudFront + WAF<br/>+ waiting room"] --> ALB["Application Load Balancer"]
+        APIGW["API Gateway<br/>seller and partner APIs, webhooks"]
+    end
+
+    subgraph Sync["Request path: ECS on Fargate"]
+        direction LR
+        BFF["storefront-bff<br/>cached catalogue reads"]
+        CORE["commerce-core<br/>NestJS modular monolith"]
+        SRCH["search-api<br/>query, facets, ranking"]
+    end
+
+    subgraph Msg["Messaging"]
+        direction LR
+        EB["EventBridge bus"]
+        SQS["SQS queues"]
+        KIN["Kinesis<br/>clickstream"]
+    end
+
+    subgraph Async["Background: ECS on Fargate"]
+        direction LR
+        WRK["worker<br/>invoices, settlements, imports"]
+        IDX["search-indexer"]
+        INTG["integration-hub<br/>logistics, GST, accounting"]
+        NOTI["notifier"]
+    end
+
+    subgraph Data["Data (private subnets)"]
+        direction LR
+        PG[("Aurora PostgreSQL")]
+        VK[("ElastiCache Valkey")]
+        OS[("OpenSearch")]
+        S3[("S3")]
+    end
+
+    subgraph Ext["External services"]
+        direction LR
+        PAYX["Razorpay, Stripe"]
+        LOGX["Shiprocket, Delhivery, ONDC"]
+        TAXX["IRP, e-way bill, Tally"]
+    end
+
+    Clients --> CF
+    ALB --> BFF
+    ALB --> CORE
+    BFF --> SRCH
+    BFF --> CORE
+    APIGW --> CORE
+    CORE --> Msg
+    Msg --> Async
+    Sync --> Data
+    Async --> Data
+    CORE --> PAYX
+    INTG --> LOGX
+    INTG --> TAXX
+    PAYX -.->|"webhooks"| APIGW
+
+    classDef c fill:#eef0fb,stroke:#5b62a9
+    classDef e fill:#e6f4f1,stroke:#3c8c7c
+    classDef a fill:#fff4e0,stroke:#c98a1e
+    classDef m fill:#e9f6e9,stroke:#4f9a4f
+    classDef d fill:#fdecec,stroke:#b85454
+    classDef x fill:#f2f2f2,stroke:#777777
+    class SF,APP,SC,ADM,POSC c
+    class CF,ALB,APIGW e
+    class BFF,CORE,SRCH,WRK,IDX,INTG,NOTI a
+    class EB,SQS,KIN m
+    class PG,VK,OS,S3 d
+    class PAYX,LOGX,TAXX x

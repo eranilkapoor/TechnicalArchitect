@@ -1,0 +1,23 @@
+sequenceDiagram
+    autonumber
+    participant A as Agent / traveller
+    participant BI as Billing API
+    participant PG as Razorpay / Stripe
+    participant WH as Webhook endpoint
+    participant OB as Outbox + SQS
+    participant BK as Bookings
+    participant AC as Accounting adapter
+
+    A->>BI: Create payment link for invoice
+    BI->>PG: Create order (amount, currency, idempotency key)
+    PG-->>BI: Order id + hosted checkout URL
+    BI-->>A: Link (no card data touches the CRM)
+    A->>PG: Pay by UPI, card, net banking or wallet
+    PG->>WH: payment.captured webhook
+    WH->>WH: Verify signature, de-duplicate event id
+    WH->>PG: Fetch payment to confirm status
+    WH->>BI: Mark payment captured, allocate to invoice
+    BI->>OB: PaymentReceived (same transaction)
+    OB->>BK: Continue booking saga
+    OB->>AC: Post journal to Tally / Zoho Books
+    Note over BI,PG: Nightly job matches settlement report,<br/>bank credits and internal ledger

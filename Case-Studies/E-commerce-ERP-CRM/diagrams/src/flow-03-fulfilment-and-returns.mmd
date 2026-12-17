@@ -1,0 +1,25 @@
+sequenceDiagram
+    autonumber
+    participant S as Seller / warehouse
+    participant FU as Fulfilment
+    participant LG as Shiprocket / courier
+    participant OR as Orders
+    participant C as Customer
+    participant PA as Payments
+
+    OR->>FU: OrderConfirmed (sub-order for this seller)
+    FU-->>S: Pick list
+    S->>FU: Packed (weight, dimensions)
+    FU->>LG: Rate shop, create shipment
+    LG-->>FU: AWB, label, pickup slot
+    FU->>FU: Generate e-way bill if consignment value above limit
+    LG->>FU: Tracking webhooks (picked up, in transit, delivered)
+    FU->>OR: Status updates
+    OR-->>C: Tracking updates by WhatsApp
+    C->>OR: Return request (reason, photos)
+    OR->>FU: Approve return, book reverse pickup
+    LG->>FU: Return delivered to seller
+    S->>FU: Quality check passed
+    FU->>OR: ReturnAccepted
+    OR->>PA: Refund to original method (or store credit)
+    PA-->>C: Refund confirmation

@@ -1,0 +1,74 @@
+flowchart TB
+    subgraph Clients["Clients"]
+        direction LR
+        SPA["Agency CRM<br/>React 19 SPA"]
+        TRIP["Trip pages<br/>Next.js 16"]
+        MOB["Mobile apps<br/>Expo React Native"]
+        VP["Vendor portal<br/>React SPA"]
+    end
+
+    subgraph Edge["Edge"]
+        direction LR
+        CF["CloudFront + WAF"] --> ALB["Application Load Balancer"]
+        APIGW["API Gateway<br/>partner API, payment webhooks"]
+    end
+
+    subgraph Sync["Request path: ECS on Fargate"]
+        direction LR
+        BFF["web-bff<br/>sessions, tenant resolution"] --> API["crm-api<br/>NestJS modular monolith<br/>13 modules"]
+    end
+
+    subgraph Msg["Messaging"]
+        direction LR
+        SQS["SQS queues<br/>(outbox relay)"]
+        SNS["SNS topics"]
+        EB["EventBridge<br/>schedules"]
+    end
+
+    subgraph Async["Background: ECS on Fargate"]
+        direction LR
+        WRK["worker<br/>BullMQ jobs, reports,<br/>reconciliation"]
+        SUP["supplier-gateway<br/>GDS and bedbank adapters"]
+        NOTI["notifier<br/>WhatsApp, email, SMS"]
+    end
+
+    subgraph Data["Data (private subnets)"]
+        direction LR
+        PG[("Aurora PostgreSQL<br/>tenant RLS")]
+        VK[("ElastiCache Valkey")]
+        OS[("OpenSearch")]
+        S3[("S3 documents")]
+    end
+
+    subgraph Ext["External services"]
+        direction LR
+        SUPP["Amadeus, Travelport,<br/>TBO, Hotelbeds"]
+        PAY["Razorpay, Stripe,<br/>PayPal"]
+        MSGX["WhatsApp Cloud API,<br/>SES, SMS"]
+    end
+
+    Clients --> CF
+    ALB --> BFF
+    APIGW --> API
+    API --> Msg
+    API -->|"sync search<br/>and booking calls"| SUP
+    Msg --> Async
+    Sync --> Data
+    Async --> Data
+    SUP --> SUPP
+    NOTI --> MSGX
+    API --> PAY
+    PAY -.->|"webhooks"| APIGW
+
+    classDef c fill:#eef0fb,stroke:#5b62a9
+    classDef e fill:#e6f4f1,stroke:#3c8c7c
+    classDef a fill:#fff4e0,stroke:#c98a1e
+    classDef m fill:#e9f6e9,stroke:#4f9a4f
+    classDef d fill:#fdecec,stroke:#b85454
+    classDef x fill:#f2f2f2,stroke:#777777
+    class SPA,TRIP,MOB,VP c
+    class CF,ALB,APIGW e
+    class BFF,API,WRK,SUP,NOTI a
+    class SQS,SNS,EB m
+    class PG,VK,OS,S3 d
+    class SUPP,PAY,MSGX x

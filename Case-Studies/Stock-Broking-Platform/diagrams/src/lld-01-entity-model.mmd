@@ -1,0 +1,70 @@
+erDiagram
+    CLIENT ||--|| KYC_RECORD : has
+    CLIENT ||--o{ BANK_ACCOUNT : "verified accounts"
+    CLIENT ||--o{ DEMAT_ACCOUNT : "linked (BO id)"
+    CLIENT ||--o{ SEGMENT_ACTIVATION : "enabled segments"
+    CLIENT ||--o{ ORDER : places
+    ORDER ||--o{ ORDER_EVENT : "history"
+    ORDER ||--o{ TRADE : "filled by"
+    INSTRUMENT ||--o{ ORDER : for
+    CLIENT ||--o{ POSITION : holds
+    CLIENT ||--o{ HOLDING : owns
+    CLIENT ||--o{ LEDGER_ENTRY : "funds ledger"
+    CLIENT ||--o{ MARGIN_SNAPSHOT : "margin state"
+    TRADE }o--|| CONTRACT_NOTE : "reported in"
+    CLIENT ||--o{ FUND_TRANSFER : "pay-in / payout"
+    HOLDING ||--o{ PLEDGE : "pledged as collateral"
+
+    CLIENT {
+        uuid id PK
+        string client_code
+        string pan_masked
+        string status
+        string risk_category
+    }
+    INSTRUMENT {
+        bigint token PK
+        string exchange
+        string segment
+        string symbol
+        date expiry
+        numeric strike
+        int lot_size
+        numeric tick_size
+    }
+    ORDER {
+        string order_id PK
+        string exchange_order_id
+        uuid client_id FK
+        bigint token FK
+        string side
+        string product
+        string order_type
+        int quantity
+        numeric price
+        string status
+        string algo_id
+    }
+    TRADE {
+        string trade_id PK
+        string order_id FK
+        int quantity
+        numeric price
+        timestamptz exchange_time
+    }
+    POSITION {
+        uuid client_id FK
+        bigint token FK
+        string product
+        int net_qty
+        numeric avg_price
+        numeric mtm
+    }
+    LEDGER_ENTRY {
+        uuid id PK
+        uuid client_id FK
+        string type
+        numeric debit
+        numeric credit
+        date settlement_date
+    }

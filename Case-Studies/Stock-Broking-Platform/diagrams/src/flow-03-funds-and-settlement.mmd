@@ -1,0 +1,27 @@
+sequenceDiagram
+    autonumber
+    participant C as Client
+    participant FU as Funds service
+    participant PG as Payment gateway / UPI
+    participant RMS as RMS
+    participant BO as Back office
+    participant CC as Clearing corporation
+    participant DP as Depository
+    participant BK as Bank
+
+    C->>FU: Add funds (UPI or net banking, own bank only)
+    FU->>PG: Collect
+    PG-->>FU: Success (webhook verified, payer account checked)
+    FU->>RMS: Increase available margin
+    Note over C,RMS: Trading day (T)
+    BO->>CC: Obligations for day T
+    CC-->>BO: Funds and securities obligations
+    BO->>CC: Funds pay-in (T+1)
+    BO->>DP: Securities pay-in for sells (e-DIS / DDPI)
+    CC-->>BO: Pay-out: securities and funds (T+1)
+    BO->>DP: Credit bought shares to client demat
+    BO->>BO: Ledger postings, contract notes already sent on T
+    C->>FU: Withdraw funds
+    FU->>RMS: Check withdrawable balance
+    FU->>BK: Payout to verified bank account
+    Note over BO: Running account settlement of unused<br/>funds as per SEBI schedule

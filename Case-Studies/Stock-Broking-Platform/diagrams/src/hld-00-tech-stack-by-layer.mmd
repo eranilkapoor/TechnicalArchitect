@@ -1,0 +1,102 @@
+block-beta
+    columns 1
+
+    block:l1
+        columns 6
+        h1["1. Presentation (UI)"]
+        a1["Web terminal<br/>React 19 + Vite"]
+        a2["TradingView charts<br/>Advanced / Lightweight"]
+        a3["Flutter apps<br/>Android, iOS"]
+        a4["Back-office console<br/>React + AG Grid"]
+        a5["Binary WebSocket<br/>streaming client"]
+    end
+
+    block:l2
+        columns 6
+        h2["2. Edge and API gateway"]
+        b1["CloudFront + WAF<br/>Shield Advanced"]
+        b2["NLB<br/>WebSocket gateways"]
+        b3["ALB + API gateway<br/>REST for clients"]
+        b4["Trading API<br/>static IP, algo IDs"]
+        b5["Rate limits per client<br/>and per API key"]
+    end
+
+    block:l3
+        columns 6
+        h3["3. Trading core (low latency)"]
+        c1["Go services<br/>OMS, RMS, gateway"]
+        c2["Pre-trade risk<br/>in memory, under 1 ms"]
+        c3["Exchange gateways<br/>NSE, BSE, MCX"]
+        c4["Market data<br/>normaliser + fan-out"]
+        c5["Positions and<br/>margin engine"]
+    end
+
+    block:l4
+        columns 6
+        h4["4. Platform services and integration"]
+        d1["Kafka backbone<br/>orders, trades, ticks"]
+        d2["KYC: DigiLocker, KRA,<br/>CKYC, eSign, video IPV"]
+        d3["Funds: UPI, net banking,<br/>UPI block, payouts"]
+        d4["Clearing, depository<br/>CDSL, NSDL, pledges"]
+        d5["Back office: ledger,<br/>contract notes, P&L"]
+    end
+
+    block:l5
+        columns 6
+        h5["5. Data"]
+        e1[("PostgreSQL<br/>accounts, orders, ledger")]
+        e2[("Valkey<br/>quotes, sessions")]
+        e3[("ClickHouse<br/>ticks, OHLC, analytics")]
+        e4[("S3 Object Lock<br/>contract notes, logs")]
+        e5[("Kafka log<br/>replayable events")]
+    end
+
+    block:l6
+        columns 6
+        h6["6. Analytics and reporting"]
+        f1["Client reports<br/>P&L, tax, ledger"]
+        f2["Regulatory reports<br/>exchanges, SEBI"]
+        f3["Surveillance<br/>alerts and cases"]
+        f4["ClickHouse +<br/>Superset dashboards"]
+        f5["S3 lake + Athena<br/>long-term history"]
+    end
+
+    block:l7
+        columns 6
+        h7["7. AI"]
+        g1["Bedrock Claude<br/>support assistant"]
+        g2["Statement and<br/>document Q&A"]
+        g3["KYC document<br/>checks, fraud signals"]
+        g4["Surveillance<br/>anomaly detection"]
+        g5["No AI in order<br/>or risk decisions"]
+    end
+
+    block:x
+        columns 6
+        hx["Supporting layers<br/>(used by every layer)"]
+        x1["8. Identity and access<br/>Keycloak: password + TOTP,<br/>biometric on device,<br/>OAuth for API users"]
+        x2["9. Security and compliance<br/>SEBI CSCRF, cloud framework,<br/>HSM keys, SOC, VAPT,<br/>CERT-In, DPDP Act"]
+        x3["10. Observability<br/>OpenTelemetry, Prometheus,<br/>Grafana, Loki, Tempo,<br/>latency histograms"]
+        x4["11. Infrastructure<br/>Mumbai DC + exchange links,<br/>AWS Mumbai (EKS),<br/>DR in Hyderabad"]
+        x5["12. DevOps and quality<br/>GitHub Actions, Argo CD,<br/>Terraform, replay tests,<br/>mock trading sessions"]
+    end
+
+    classDef head fill:#1f3b63,stroke:#1f3b63,color:#ffffff
+    classDef ui fill:#eef0fb,stroke:#5b62a9
+    classDef edge fill:#e6f4f1,stroke:#3c8c7c
+    classDef app fill:#fff4e0,stroke:#c98a1e
+    classDef integ fill:#e9f6e9,stroke:#4f9a4f
+    classDef data fill:#fdecec,stroke:#b85454
+    classDef anal fill:#e8f1fb,stroke:#5b7aa9
+    classDef ai fill:#f3ecfa,stroke:#8a5bb0
+    classDef xcut fill:#f2f2f2,stroke:#777777
+
+    class h1,h2,h3,h4,h5,h6,h7,hx head
+    class a1,a2,a3,a4,a5 ui
+    class b1,b2,b3,b4,b5 edge
+    class c1,c2,c3,c4,c5 app
+    class d1,d2,d3,d4,d5 integ
+    class e1,e2,e3,e4,e5 data
+    class f1,f2,f3,f4,f5 anal
+    class g1,g2,g3,g4,g5 ai
+    class x1,x2,x3,x4,x5 xcut

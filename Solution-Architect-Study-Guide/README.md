@@ -116,4 +116,4 @@ Chapter [01](01-Architect-Role-and-Mindset.md) explains each role in depth.
   - [SonarQube](deep-dives/SonarQube.md) (chapter 11)
   - [Interview questions and answers](deep-dives/Interview-Questions-and-Answers.md), a personal answer bank (chapter 18)
 - [Case study: Insurance broking platform](../Case-Studies/Insurance-Broking-Platform/Technical-Architecture.md), a full worked architecture with [33 diagrams](../Case-Studies/Insurance-Broking-Platform/diagrams/README.md)
-- [Case study: Travel CRM](../Case-Studies/Travel-CRM/README.md), [E-commerce ERP and CRM](../Case-Studies/E-commerce-ERP-CRM.md), [Stock trading app](../Case-Studies/Zerodha-like-Stock-Trading-App.md)
+- Case studies with full architectures and diagram galleries: [Travel CRM](../Case-Studies/Travel-CRM/README.md), [E-commerce ERP and CRM](../Case-Studies/E-commerce-ERP-CRM/README.md), [Stock broking platform](../Case-Studies/Stock-Broking-Platform/README.md)

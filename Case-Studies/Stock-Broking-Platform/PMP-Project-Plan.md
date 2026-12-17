@@ -1,6 +1,10 @@
-That’s a great initiative 🚀—building a **stock market app like Zerodha** is a large-scale project, and if you want to manage it strictly following **PMP (Project Management Professional)** practices, you’ll need to go step by step through the **project lifecycle**, preparing the right documents, and ensuring governance is in place.
+# Stock Broking Platform: PMP Project Plan
 
-I’ll guide you **end-to-end** using **Zerodha-like stock market app** as the case study.
+> The original project-management plan for a SEBI-registered stock broking and trading platform, following PMBOK process groups. The technical design is in the [technical architecture](Technical-Architecture.md), [target tech stack](Target-Tech-Stack.md) and [tech stack by layer](Tech-Stack-by-Layer.md).
+
+# Part 1: PMP process groups for the project
+
+This plan uses a Zerodha-like discount broker as its example.
 
 ---
 
@@ -227,16 +231,7 @@ Ensure project stays on track.
 
 ---
 
-👉 This is a **complete PMP-aligned roadmap** for your **Zerodha-like trading app**.
-Next, I can help you by:
-
-1. Creating **ready-to-use PMP templates** (Word/Excel).
-2. Making a **sample WBS + Gantt chart** for your project.
-3. Drafting a **Project Charter** for your Zerodha-like app.
-
-Would you like me to start with a **Project Charter draft** so you can present it as the very first document?
-
-Perfect 👍 Since you want a **full PMP documentation pack** for a **Zerodha-like stock trading app**, let’s build it systematically. I’ll prepare **all the documents step by step**, so you can use them as templates and customize later.
+# Part 2: PMP documentation pack
 
 We’ll base this on the **PMP process groups** (Initiating → Planning → Executing → Monitoring & Controlling → Closing).
 
@@ -490,9 +485,7 @@ The project will deliver:
 
 ---
 
-👉 Would you like me to **create these documents in ready-to-use Word/Excel templates** (like Scope Doc, WBS sheet, Risk Register, Gantt Chart, etc.), or would you prefer a **single consolidated PDF project plan** that contains everything?
-
-Got it ✅ — you want a **single consolidated PDF** that contains **all PMP documents** for your Zerodha-like stock trading app project.
+# Part 3: Consolidated plan outline
 
 Here’s how I’ll structure it:
 
@@ -552,13 +545,3 @@ Here’s how I’ll structure it:
 
    * Glossary of Terms
    * References
-
----
-
-⚡ What I can do next:
-
-* Generate a **professional PDF** with all the above sections filled with **your Zerodha-app case study content**.
-* Use **reportlab** so the output is structured and styled.
-
-👉 Before I generate it:
-Would you like me to make this PDF in a **formal corporate style** (with proper tables, headers, charts placeholders), or a **simple text-based structured PDF** (clean & editable later)?

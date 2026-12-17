@@ -1,0 +1,39 @@
+flowchart LR
+    subgraph CI["GitHub Actions"]
+        direction TB
+        PR["Pull request"] --> CHK["Lint, type-check,<br/>Vitest unit tests"]
+        CHK --> INT["Integration tests<br/>Testcontainers Postgres"]
+        INT --> CT["Pact contract tests<br/>supplier adapters"]
+        CT --> SEC["SonarQube, CodeQL,<br/>npm audit, Trivy"]
+        SEC --> IMG["Build ARM64 image<br/>SBOM, sign, push to ECR"]
+    end
+
+    subgraph CD["Deploy"]
+        direction TB
+        STG["Staging<br/>Prisma migrate, Playwright E2E, k6"]
+        PROD["Production<br/>ECS blue/green, canary 10%"]
+        RB["Auto-rollback<br/>on CloudWatch alarms"]
+        STG --> PROD --> RB
+    end
+
+    subgraph OBS["Observability"]
+        direction TB
+        OTEL["OpenTelemetry SDK<br/>Pino JSON logs"]
+        CW["CloudWatch Logs,<br/>metrics, X-Ray traces"]
+        GRAF["Managed Grafana<br/>per-tenant and per-supplier views"]
+        SEN["Sentry<br/>frontend and mobile errors"]
+        ALR["Alerts: SNS to Slack,<br/>PagerDuty on-call"]
+        OTEL --> CW --> GRAF
+        CW --> ALR
+        SEN --> ALR
+    end
+
+    IMG --> STG
+    PROD --> OTEL
+
+    classDef a fill:#fff4e0,stroke:#c98a1e
+    classDef b fill:#e9f6e9,stroke:#4f9a4f
+    classDef c fill:#e8f1fb,stroke:#5b7aa9
+    class PR,CHK,INT,CT,SEC,IMG a
+    class STG,PROD,RB b
+    class OTEL,CW,GRAF,SEN,ALR c

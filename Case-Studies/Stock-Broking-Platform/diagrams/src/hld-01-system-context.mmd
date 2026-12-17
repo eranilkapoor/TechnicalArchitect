@@ -1,0 +1,63 @@
+flowchart LR
+    subgraph People["People"]
+        direction TB
+        INV["Retail investor / trader"]
+        ALGO["API / algo user"]
+        DEAL["Dealer (call and trade)"]
+        RISK["Risk and surveillance team"]
+        OPS["Operations, compliance,<br/>support, finance"]
+    end
+
+    BRK["Stock Broking Platform<br/>onboarding, trading, risk,<br/>funds, holdings, back office"]
+
+    subgraph Mkt["Market infrastructure"]
+        direction TB
+        EXC["Exchanges<br/>NSE, BSE, MCX"]
+        CC["Clearing corporations<br/>NSE Clearing, ICCL, MCXCCL"]
+        DEP["Depositories<br/>CDSL, NSDL"]
+    end
+
+    subgraph Id["Identity and KYC"]
+        direction TB
+        DL["DigiLocker / Aadhaar<br/>eKYC and eSign"]
+        KRA["KRA and CKYC"]
+        PAN["PAN verification"]
+    end
+
+    subgraph Money["Money"]
+        direction TB
+        PA["Payment gateways<br/>UPI, net banking"]
+        BANK["Banks<br/>client fund accounts, payouts"]
+    end
+
+    subgraph Reg["Regulators and others"]
+        direction TB
+        SEBI["SEBI and exchange<br/>inspections, reports"]
+        MF["Mutual fund platforms<br/>(optional)"]
+        MSG["Email, SMS, push"]
+    end
+
+    INV -->|"web, mobile"| BRK
+    ALGO -->|"trading API"| BRK
+    DEAL --> BRK
+    RISK --> BRK
+    OPS --> BRK
+
+    BRK <-->|"orders, trades,<br/>market data"| EXC
+    BRK <-->|"obligations,<br/>margins, collateral"| CC
+    BRK <-->|"holdings, pledges,<br/>DDPI, e-DIS"| DEP
+    BRK <--> DL
+    BRK <--> KRA
+    BRK --> PAN
+    BRK <-->|"pay-in"| PA
+    BRK <-->|"payouts, statements"| BANK
+    BRK -->|"reports, alerts"| SEBI
+    BRK <--> MF
+    BRK -->|"contract notes,<br/>alerts, OTPs"| MSG
+
+    classDef sys fill:#1f3b63,stroke:#1f3b63,color:#ffffff
+    classDef ext fill:#eef0fb,stroke:#5b62a9
+    classDef ppl fill:#fff4e0,stroke:#c98a1e
+    class BRK sys
+    class EXC,CC,DEP,DL,KRA,PAN,PA,BANK,SEBI,MF,MSG ext
+    class INV,ALGO,DEAL,RISK,OPS ppl

@@ -1,0 +1,21 @@
+stateDiagram-v2
+    [*] --> Draft: quote accepted
+    Draft --> OnHold: holds placed with suppliers
+    OnHold --> PaymentPending: payment link sent
+    OnHold --> Expired: hold timeout
+    PaymentPending --> Paid: payment captured (webhook verified)
+    PaymentPending --> Expired: link or hold expired
+    Paid --> Confirming: ticket / confirm each segment
+    Confirming --> Confirmed: all segments confirmed
+    Confirming --> PartiallyConfirmed: some segments failed
+    PartiallyConfirmed --> Confirmed: alternative booked
+    PartiallyConfirmed --> Cancelling: customer declines alternative
+    Confirmed --> Amended: change request
+    Amended --> Confirmed
+    Confirmed --> Cancelling: cancellation request
+    Cancelling --> Cancelled: supplier cancellations done
+    Cancelled --> Refunded: refund processed
+    Confirmed --> Travelled: trip completed
+    Expired --> [*]
+    Refunded --> [*]
+    Travelled --> [*]

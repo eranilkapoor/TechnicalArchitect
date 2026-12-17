@@ -1,0 +1,36 @@
+flowchart LR
+    subgraph Before["T-4 weeks to T-1 day"]
+        direction TB
+        B1["Forecast traffic<br/>orders per minute"]
+        B2["k6 load test at 3x forecast<br/>from several regions"]
+        B3["Pre-scale ECS minimums,<br/>Aurora readers, OpenSearch,<br/>Valkey shards"]
+        B4["Warm caches:<br/>sale pages, prices, stock"]
+        B5["Code freeze,<br/>feature flags ready"]
+        B1 --> B2 --> B3 --> B4 --> B5
+    end
+
+    subgraph During["Sale window"]
+        direction TB
+        D1["Waiting room admits<br/>users at a safe rate"]
+        D2["Atomic stock reservation<br/>in Valkey"]
+        D3["Checkout and payments<br/>prioritised; reviews and<br/>recommendations degradable"]
+        D4["War room: Grafana SLOs,<br/>payment success rate,<br/>orders per minute"]
+        D1 --> D2 --> D3 --> D4
+    end
+
+    subgraph After["After"]
+        direction TB
+        A1["Scale down"]
+        A2["Reconcile payments,<br/>stock and orders"]
+        A3["Post-event review"]
+        A1 --> A2 --> A3
+    end
+
+    Before --> During --> After
+
+    classDef b fill:#eef0fb,stroke:#5b62a9
+    classDef d fill:#fff4e0,stroke:#c98a1e
+    classDef a fill:#e9f6e9,stroke:#4f9a4f
+    class B1,B2,B3,B4,B5 b
+    class D1,D2,D3,D4 d
+    class A1,A2,A3 a

@@ -1,0 +1,85 @@
+erDiagram
+    TENANT ||--o{ USER : employs
+    TENANT ||--o{ PARTNER : "has sub-agencies"
+    TENANT ||--o{ LEAD : owns
+    USER ||--o{ LEAD : "assigned to"
+    LEAD ||--o| CUSTOMER : "converts to"
+    CUSTOMER ||--o{ TRAVELLER : includes
+    CUSTOMER ||--o{ ITINERARY : requests
+    ITINERARY ||--|{ ITINERARY_DAY : contains
+    ITINERARY_DAY ||--|{ ITINERARY_ITEM : contains
+    ITINERARY ||--o{ QUOTE_VERSION : "priced as"
+    QUOTE_VERSION ||--o| BOOKING : "accepted into"
+    BOOKING ||--|{ BOOKING_SEGMENT : contains
+    BOOKING_SEGMENT }o--|| VENDOR : "fulfilled by"
+    VENDOR ||--o{ CONTRACT_RATE : offers
+    BOOKING ||--o{ INVOICE : billed
+    INVOICE ||--o{ PAYMENT : "settled by"
+    PAYMENT ||--o{ REFUND : "may have"
+    BOOKING ||--o{ VOUCHER : issues
+    PARTNER ||--o{ COMMISSION_ENTRY : earns
+
+    TENANT {
+        uuid id PK
+        string name
+        string tier
+        string region
+    }
+    LEAD {
+        uuid id PK
+        uuid tenant_id FK
+        string source
+        string stage
+        uuid assigned_to FK
+        numeric score
+    }
+    ITINERARY {
+        uuid id PK
+        uuid tenant_id FK
+        uuid customer_id FK
+        date start_date
+        int pax
+        string status
+    }
+    QUOTE_VERSION {
+        uuid id PK
+        uuid itinerary_id FK
+        int version
+        numeric net_cost
+        numeric markup
+        numeric selling_price
+        string currency
+    }
+    BOOKING {
+        uuid id PK
+        uuid tenant_id FK
+        string booking_ref
+        string status
+        uuid quote_version_id FK
+    }
+    BOOKING_SEGMENT {
+        uuid id PK
+        uuid booking_id FK
+        string type
+        string supplier
+        string supplier_ref
+        string status
+        timestamptz hold_expires_at
+    }
+    INVOICE {
+        uuid id PK
+        uuid tenant_id FK
+        string invoice_no
+        numeric taxable_value
+        numeric gst
+        numeric tcs
+        string irn
+    }
+    PAYMENT {
+        uuid id PK
+        uuid invoice_id FK
+        string provider
+        string provider_ref
+        string idempotency_key
+        string status
+    }

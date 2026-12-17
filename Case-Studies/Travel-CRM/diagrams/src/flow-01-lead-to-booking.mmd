@@ -1,0 +1,22 @@
+sequenceDiagram
+    autonumber
+    participant S as Lead source<br/>(web form, ad, WhatsApp)
+    participant L as Leads & CRM
+    participant A as Travel agent
+    participant I as Itinerary & Quotes
+    participant C as Catalogue
+    participant T as Traveller
+    participant B as Bookings
+
+    S->>L: New enquiry (destination, dates, pax, budget)
+    L->>L: Deduplicate, score, assign by round-robin or rules
+    L-->>A: Task + WhatsApp alert
+    A->>I: Create itinerary from template or AI draft
+    I->>C: Contract rates, content, availability
+    I->>I: Price: net cost + markup + GST/TCS
+    I-->>T: Branded trip page + PDF (quote v1)
+    T-->>I: Change request
+    I-->>T: Quote v2
+    T->>I: Accept quote v2
+    I->>B: QuoteAccepted event
+    B-->>A: Booking draft ready to hold and pay

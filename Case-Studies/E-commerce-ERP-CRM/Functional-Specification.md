@@ -1,10 +1,15 @@
-Excellent 👏 — planning an **E-Commerce ERP & CRM for multi-vendor store management** is a powerful idea! You’ll be combining the best of:
+# E-commerce ERP and CRM: Functional Specification
+
+> The original requirements for the multi-vendor commerce platform. The current target architecture, which supersedes the early architecture notes at the end of this document (Node.js + MongoDB on EC2), is in the [technical architecture](Technical-Architecture.md), [target tech stack](Target-Tech-Stack.md) and [tech stack by layer](Tech-Stack-by-Layer.md).
+
+## Part 1: Module overview
+
+The platform combines:
 
 * **ERP (Enterprise Resource Planning)** → backend ops, inventory, accounting, logistics
 * **CRM (Customer Relationship Management)** → sales, leads, customer engagement
 * **E-Commerce Core** → products, orders, payments, shipping, multi-vendor management
 
-Let’s structure this properly.
 
 ---
 
@@ -222,74 +227,7 @@ Your platform should support:
 
 ---
 
-Would you like me to:
-
-1. Prepare a **complete module-wise functional specification document** (Word format, ready for PMP use), or
-2. Create a **System Architecture Diagram + Database ERD** for this E-Commerce ERP & CRM?
-
-(We can do both sequentially — first documentation, then architecture.)
-
-Perfect ✅
-
-We’ll create this in **two stages**:
-
----
-
-### 🧩 **Stage 1 – Functional Specification Document (in Word Format)**
-
-This document will include:
-
-* Project Overview
-* Goals & Objectives
-* System Users & Roles
-* Module-wise Functional Specifications
-* Data Flow Overview
-* Integration & API Overview
-* Non-Functional Requirements (Performance, Security, Scalability, etc.)
-* Assumptions, Constraints, and Dependencies
-
-📄 **Deliverable:** “E-Commerce ERP & CRM – Functional Specification Document.docx”
-
----
-
-### 🧭 **Stage 2 – System Architecture + Database ERD**
-
-You’ll get:
-
-1. **High-level System Architecture Diagram**
-
-   * Frontend, Backend, API Gateway, Database, Storage, Notification, and Integration layers
-   * Includes AWS-based deployment structure (if using AWS)
-
-2. **Database ERD (Entity Relationship Diagram)**
-
-   * Entities like Users, Vendors, Products, Orders, Invoices, Inventory, Customers, Payments, etc.
-   * All relationships (one-to-many, many-to-many, etc.)
-
-📄 **Deliverable:** “E-Commerce ERP & CRM – Architecture & ERD Diagram.pdf”
-
----
-
-Before I generate both deliverables, please confirm a few small details 👇
-
-1. **Target Users:**
-
-   * Do you plan for both **B2B + B2C** model (vendors selling to customers and wholesalers), or only **B2C**?
-
-2. **Preferred Tech Stack:**
-
-   * Node.js + React + MongoDB (as per your past projects)?
-
-3. **Hosting Choice:**
-
-   * AWS preferred for architecture (EC2, S3, RDS, etc.)?
-
-Once you confirm these 3 points, I’ll generate:
-✅ Complete Functional Specification Document (.docx)
-✅ System Architecture + Database ERD (.pdf)
-
-Perfect ✅ Let’s include **full content** for both deliverables —
-everything you can reuse in Word and PDF format, or integrate into your proposal and documentation.
+## Part 2: Functional specification and early architecture notes
 
 ---
 
@@ -589,7 +527,3 @@ The system provides:
 * Implement queue-based order processing (SQS).
 * Shard MongoDB for high-volume data.
 
----
-
-Would you like me to generate **a detailed visual ERD diagram** (PNG/SVG) and **architecture diagram** (with AWS components like EC2, S3, etc.) next?
-That would complete the documentation set for presentation or investor/demo purposes.

@@ -1,0 +1,102 @@
+block-beta
+    columns 1
+
+    block:l1
+        columns 6
+        h1["1. Presentation (UI)"]
+        a1["React 19 + TypeScript<br/>Vite SPA: agency CRM"]
+        a2["Next.js 16<br/>traveller trip pages"]
+        a3["Expo React Native<br/>agent + traveller apps"]
+        a4["shadcn/ui + Tailwind<br/>TanStack Table, dnd-kit"]
+        a5["TanStack Query<br/>React Hook Form + Zod"]
+    end
+
+    block:l2
+        columns 6
+        h2["2. Edge and API gateway"]
+        b1["CloudFront<br/>WAF + Shield"]
+        b2["Route 53<br/>tenant subdomains"]
+        b3["Application<br/>Load Balancer"]
+        b4["BFF session cookie<br/>tenant resolution"]
+        b5["API Gateway<br/>public partner API"]
+    end
+
+    block:l3
+        columns 6
+        h3["3. Application (backend)"]
+        c1["Node.js LTS + NestJS 11<br/>modular monolith"]
+        c2["Prisma ORM<br/>Zod validation"]
+        c3["BullMQ jobs<br/>on Valkey"]
+        c4["Booking saga<br/>Step Functions option"]
+        c5["Pricing, markup,<br/>GST and TCS engine"]
+    end
+
+    block:l4
+        columns 6
+        h4["4. Integration and messaging"]
+        d1["Outbox + SQS/SNS<br/>EventBridge"]
+        d2["GDS and suppliers<br/>Amadeus, Travelport, TBO"]
+        d3["Hotel bedbanks<br/>Hotelbeds, Expedia Rapid"]
+        d4["Razorpay, Stripe,<br/>PayPal, UPI"]
+        d5["WhatsApp Cloud API<br/>SES, SMS, Tally, Zoho"]
+    end
+
+    block:l5
+        columns 6
+        h5["5. Data"]
+        e1[("Aurora PostgreSQL<br/>tenant RLS")]
+        e2[("ElastiCache Valkey<br/>search cache, sessions")]
+        e3[("OpenSearch<br/>hotels, destinations")]
+        e4[("S3<br/>vouchers, documents")]
+        e5[("Supplier rate store<br/>contract rates")]
+    end
+
+    block:l6
+        columns 6
+        h6["6. Analytics and reporting"]
+        f1["Read replica<br/>operational reports"]
+        f2["QuickSight embedded<br/>tenant dashboards"]
+        f3["S3 lake + Glue<br/>+ Athena"]
+        f4["Metabase<br/>internal analytics"]
+        f5["Export to Excel<br/>and PDF"]
+    end
+
+    block:l7
+        columns 6
+        h7["7. AI"]
+        g1["Amazon Bedrock<br/>Claude"]
+        g2["AI itinerary drafts<br/>from a brief"]
+        g3["Lead scoring<br/>SageMaker"]
+        g4["WhatsApp assistant<br/>with handover"]
+        g5["pgvector RAG<br/>over packages"]
+    end
+
+    block:x
+        columns 6
+        hx["Supporting layers<br/>(used by every layer)"]
+        x1["8. Identity and access<br/>Cognito, tenant claims,<br/>RBAC per agency,<br/>SSO for enterprise tenants"]
+        x2["9. Security and compliance<br/>KMS, Secrets Manager,<br/>GuardDuty, PCI DSS SAQ A,<br/>DPDP Act, GDPR"]
+        x3["10. Observability<br/>OpenTelemetry, Pino,<br/>CloudWatch, X-Ray,<br/>Grafana, Sentry"]
+        x4["11. Infrastructure<br/>ECS on Fargate, Graviton,<br/>Mumbai primary,<br/>Hyderabad DR"]
+        x5["12. DevOps and quality<br/>GitHub Actions, Terraform,<br/>Vitest, Playwright, Pact,<br/>k6, SonarQube"]
+    end
+
+    classDef head fill:#1f3b63,stroke:#1f3b63,color:#ffffff
+    classDef ui fill:#eef0fb,stroke:#5b62a9
+    classDef edge fill:#e6f4f1,stroke:#3c8c7c
+    classDef app fill:#fff4e0,stroke:#c98a1e
+    classDef integ fill:#e9f6e9,stroke:#4f9a4f
+    classDef data fill:#fdecec,stroke:#b85454
+    classDef anal fill:#e8f1fb,stroke:#5b7aa9
+    classDef ai fill:#f3ecfa,stroke:#8a5bb0
+    classDef xcut fill:#f2f2f2,stroke:#777777
+
+    class h1,h2,h3,h4,h5,h6,h7,hx head
+    class a1,a2,a3,a4,a5 ui
+    class b1,b2,b3,b4,b5 edge
+    class c1,c2,c3,c4,c5 app
+    class d1,d2,d3,d4,d5 integ
+    class e1,e2,e3,e4,e5 data
+    class f1,f2,f3,f4,f5 anal
+    class g1,g2,g3,g4,g5 ai
+    class x1,x2,x3,x4,x5 xcut

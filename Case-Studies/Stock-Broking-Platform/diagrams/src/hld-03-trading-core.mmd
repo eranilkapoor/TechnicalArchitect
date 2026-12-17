@@ -1,0 +1,23 @@
+flowchart LR
+    IN["Order from trading-api<br/>(validated, authenticated)"] --> SEQ["Sequencer<br/>assigns order id,<br/>writes to journal"]
+    SEQ --> OMS["OMS<br/>order book per client,<br/>modify and cancel"]
+    OMS --> RMS{"RMS pre-trade checks<br/>(in memory)"}
+    RMS -->|"reject"| REJ["Rejected<br/>reason to client"]
+    RMS -->|"pass"| EGW["Exchange gateway<br/>session per exchange segment,<br/>throttle per exchange limits"]
+    EGW --> EX["Exchange"]
+    EX -->|"ack, trade,<br/>cancel, reject"| EGW
+    EGW --> OMS
+    OMS --> POS["Positions and margin engine<br/>update used margin, MTM"]
+    OMS --> KAF["Kafka topics<br/>orders, trades, positions"]
+    KAF --> UP["Client updates<br/>via ws-gateway"]
+    KAF --> BOFF["Back office<br/>contract notes, ledger"]
+    KAF --> SURV["Surveillance"]
+
+    RMS -.- CHK["Checks: funds and margin,<br/>price bands, quantity freeze,<br/>banned securities, MWPL,<br/>order value limits, fat finger,<br/>algo tags for API orders"]
+
+    classDef hot fill:#fdecec,stroke:#b85454
+    classDef ok fill:#e9f6e9,stroke:#4f9a4f
+    classDef n fill:#eef0fb,stroke:#5b62a9
+    class SEQ,OMS,RMS,EGW,POS hot
+    class KAF,UP,BOFF,SURV ok
+    class IN,EX,REJ,CHK n

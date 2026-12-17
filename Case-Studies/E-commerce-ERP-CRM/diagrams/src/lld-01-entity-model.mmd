@@ -1,0 +1,77 @@
+erDiagram
+    SELLER ||--o{ PRODUCT : lists
+    PRODUCT ||--|{ VARIANT : has
+    VARIANT ||--o{ STOCK_LEVEL : "stocked as"
+    WAREHOUSE ||--o{ STOCK_LEVEL : holds
+    VARIANT ||--o{ PRICE : "priced in"
+    PRICE_LIST ||--o{ PRICE : contains
+    CUSTOMER ||--o{ ORDER : places
+    ORDER ||--|{ SUB_ORDER : "split by seller"
+    SELLER ||--o{ SUB_ORDER : fulfils
+    SUB_ORDER ||--|{ ORDER_LINE : contains
+    ORDER_LINE }o--|| VARIANT : for
+    ORDER ||--o{ PAYMENT : "paid by"
+    SUB_ORDER ||--o{ SHIPMENT : "shipped as"
+    SUB_ORDER ||--o{ RETURN_REQUEST : "may have"
+    SUB_ORDER ||--o| INVOICE : "invoiced by seller"
+    SELLER ||--o{ SETTLEMENT : receives
+    SETTLEMENT ||--|{ SETTLEMENT_LINE : itemises
+    SUPPLIER ||--o{ PURCHASE_ORDER : receives
+    PURCHASE_ORDER ||--o{ GRN : "received via"
+    CUSTOMER ||--o{ TICKET : raises
+
+    SELLER {
+        uuid id PK
+        string legal_name
+        string gstin
+        string kyc_status
+        numeric commission_pct
+        string payout_account_ref
+    }
+    VARIANT {
+        uuid id PK
+        uuid product_id FK
+        string sku
+        jsonb attributes
+        string hsn_code
+        numeric gst_rate
+    }
+    STOCK_LEVEL {
+        uuid variant_id FK
+        uuid warehouse_id FK
+        int on_hand
+        int reserved
+        int available
+    }
+    ORDER {
+        uuid id PK
+        string order_no
+        uuid customer_id FK
+        string channel
+        numeric grand_total
+        string status
+    }
+    SUB_ORDER {
+        uuid id PK
+        uuid order_id FK
+        uuid seller_id FK
+        string status
+        numeric subtotal
+    }
+    PAYMENT {
+        uuid id PK
+        uuid order_id FK
+        string method
+        string provider_ref
+        string status
+    }
+    SETTLEMENT {
+        uuid id PK
+        uuid seller_id FK
+        date period_end
+        numeric gross
+        numeric commission
+        numeric tcs
+        numeric tds
+        numeric net_payout
+    }

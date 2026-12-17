@@ -1136,9 +1136,9 @@ Awesome — I’ve generated a complete **API spec (OpenAPI 3.0)** and a **MySQL
 
 **Download your docs:**
 
-* [OpenAPI Spec (YAML)](sandbox:/mnt/data/openapi.yaml)
-* [MySQL Schema (SQL)](sandbox:/mnt/data/schema.sql)
-* [README (Phase map & setup)](sandbox:/mnt/data/README.md)
+* [OpenAPI Spec (YAML)](openapi.yaml)
+* [MySQL Schema (SQL)](schema.sql)
+* [README (Phase map & setup)](README.md)
 
 ### What’s inside
 

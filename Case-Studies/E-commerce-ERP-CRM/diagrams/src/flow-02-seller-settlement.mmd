@@ -1,0 +1,20 @@
+sequenceDiagram
+    autonumber
+    participant OR as Orders
+    participant SE as Seller Settlement
+    participant LE as Ledger
+    participant PG as Razorpay Route / Stripe Connect
+    participant BK as Bank
+    participant S as Seller
+
+    OR->>SE: SubOrderCompleted (delivered, return window closed)
+    SE->>SE: Gross - commission - fees - GST on fees<br/>- GST TCS - income tax TDS = net payout
+    SE->>LE: Post journals (seller payable, commission income, TCS, TDS)
+    Note over SE: Settlement cycle (e.g. T+7 after completion)
+    SE->>SE: Build settlement batch, maker-checker approval
+    SE->>PG: Release held transfers to seller linked accounts
+    PG->>BK: Payout
+    BK-->>PG: Settled
+    PG-->>SE: transfer.processed webhook
+    SE->>LE: Clear seller payable
+    SE-->>S: Settlement statement (PDF and CSV), TCS and TDS certificates

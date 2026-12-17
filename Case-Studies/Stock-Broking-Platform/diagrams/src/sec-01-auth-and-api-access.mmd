@@ -1,0 +1,37 @@
+flowchart TB
+    subgraph Retail["Retail login (web and app)"]
+        direction TB
+        R1["Client id + password"] --> R2["Second factor:<br/>TOTP, or biometric on a<br/>registered device"]
+        R2 --> R3["Session token<br/>(short-lived, device-bound)"]
+        R3 --> R4["Re-auth for sensitive actions:<br/>bank change, payouts,<br/>segment activation, e-DIS TPIN"]
+    end
+
+    subgraph ApiUsers["API and algo users"]
+        direction TB
+        A1["Registered app (API key)<br/>+ client login with 2FA<br/>(OAuth authorization code)"]
+        A2["Daily access token"]
+        A3["Static IP whitelisted<br/>per client / vendor"]
+        A4["Algo orders tagged with<br/>exchange-approved algo id;<br/>order rate thresholds"]
+        A1 --> A2 --> A3 --> A4
+    end
+
+    subgraph Staff["Staff and dealers"]
+        direction TB
+        S1["SSO with MFA,<br/>privileged access management"]
+        S2["Dealer terminals on<br/>approved network only"]
+        S3["Maker-checker for<br/>limits and client changes"]
+        S1 --> S2 --> S3
+    end
+
+    R4 --> CHK["Every request: token check,<br/>rate limits, device and IP risk,<br/>audit log"]
+    A4 --> CHK
+    S3 --> CHK
+
+    classDef r fill:#eef0fb,stroke:#5b62a9
+    classDef a fill:#fff4e0,stroke:#c98a1e
+    classDef s fill:#e9f6e9,stroke:#4f9a4f
+    classDef x fill:#f2f2f2,stroke:#777777
+    class R1,R2,R3,R4 r
+    class A1,A2,A3,A4 a
+    class S1,S2,S3 s
+    class CHK x

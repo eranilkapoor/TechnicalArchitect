@@ -1,0 +1,63 @@
+flowchart LR
+    subgraph People["People"]
+        direction TB
+        OWN["Agency owner / admin"]
+        AGT["Travel agent / sales rep"]
+        PAR["Partner agency manager"]
+        FIN["Accounts / finance"]
+        TRV["Traveller (customer)"]
+        VEN["Vendor: hotel, transport,<br/>activity, guide"]
+        OPS["Platform operations"]
+    end
+
+    CRM["Travel Management CRM<br/>multi-tenant SaaS<br/>leads, itineraries, bookings,<br/>invoices, payments, reports"]
+
+    subgraph Supply["Travel supply"]
+        direction TB
+        GDS["GDS / consolidators<br/>Amadeus, Travelport, TBO"]
+        BED["Hotel bedbanks<br/>Hotelbeds, Expedia Rapid"]
+        DIR["Direct contracts<br/>vendor rate sheets"]
+    end
+
+    subgraph Money["Payments and finance"]
+        direction TB
+        PG["Payment gateways<br/>Razorpay, Stripe, PayPal, UPI"]
+        ACC["Accounting<br/>Tally, Zoho Books, QuickBooks"]
+        GST["GST e-invoice portal (IRP)"]
+    end
+
+    subgraph Comms["Communication and growth"]
+        direction TB
+        WA["WhatsApp Business<br/>Cloud API"]
+        MAIL["Email (SES) and SMS"]
+        EXT["Lead sources: website forms,<br/>Meta and Google lead ads"]
+        HUB["External CRM<br/>HubSpot, Zoho CRM"]
+        MAP["Maps and places<br/>Google Places"]
+    end
+
+    OWN --> CRM
+    AGT --> CRM
+    PAR --> CRM
+    FIN --> CRM
+    TRV -->|"trip page, vouchers,<br/>payment links"| CRM
+    VEN -->|"vendor portal:<br/>rates, availability"| CRM
+    OPS --> CRM
+
+    CRM <-->|"search, price,<br/>book, cancel"| GDS
+    CRM <--> BED
+    CRM <--> DIR
+    CRM <-->|"orders, webhooks,<br/>refunds"| PG
+    CRM -->|"journals"| ACC
+    CRM -->|"B2B e-invoices"| GST
+    CRM <-->|"messages, templates"| WA
+    CRM --> MAIL
+    EXT -->|"leads"| CRM
+    CRM <--> HUB
+    CRM --> MAP
+
+    classDef sys fill:#1f3b63,stroke:#1f3b63,color:#ffffff
+    classDef ext fill:#eef0fb,stroke:#5b62a9
+    classDef ppl fill:#fff4e0,stroke:#c98a1e
+    class CRM sys
+    class GDS,BED,DIR,PG,ACC,GST,WA,MAIL,EXT,HUB,MAP ext
+    class OWN,AGT,PAR,FIN,TRV,VEN,OPS ppl

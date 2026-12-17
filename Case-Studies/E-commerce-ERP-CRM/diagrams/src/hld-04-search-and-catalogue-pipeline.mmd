@@ -1,0 +1,48 @@
+flowchart LR
+    subgraph Sources["Catalogue sources"]
+        direction TB
+        S1["Seller center<br/>single edit"]
+        S2["Bulk upload<br/>CSV / Excel"]
+        S3["Seller API"]
+    end
+
+    subgraph Core["commerce-core"]
+        direction TB
+        VAL["Validate<br/>schema per category"]
+        MOD["Moderation<br/>rules + AI checks"]
+        PG[("Aurora PostgreSQL<br/>products, variants,<br/>JSONB attributes")]
+    end
+
+    subgraph Media["Media"]
+        direction TB
+        RAW[("S3 originals")]
+        IMG["Image handler<br/>resize, WebP / AVIF"]
+        CDN["CloudFront"]
+    end
+
+    subgraph Search["Search"]
+        direction TB
+        EVT["ProductChanged<br/>EventBridge"]
+        IDX["search-indexer<br/>price, stock, embeddings"]
+        OS[("OpenSearch<br/>keyword + vector")]
+        API["search-api<br/>facets, typo tolerance,<br/>ranking, synonyms"]
+    end
+
+    S1 --> VAL
+    S2 --> VAL
+    S3 --> VAL
+    VAL --> MOD --> PG
+    S1 --> RAW --> IMG --> CDN
+    PG --> EVT --> IDX --> OS --> API
+    API -->|"results"| SHOP["Storefront and apps"]
+    CDN --> SHOP
+    PG -->|"feeds"| FEED["Google Merchant,<br/>Meta catalogue, ONDC"]
+
+    classDef a fill:#fff4e0,stroke:#c98a1e
+    classDef d fill:#fdecec,stroke:#b85454
+    classDef c fill:#eef0fb,stroke:#5b62a9
+    classDef m fill:#e9f6e9,stroke:#4f9a4f
+    class VAL,MOD,IDX,API,IMG a
+    class PG,RAW,OS d
+    class S1,S2,S3,SHOP,FEED c
+    class EVT,CDN m

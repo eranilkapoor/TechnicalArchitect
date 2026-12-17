@@ -1,0 +1,31 @@
+sequenceDiagram
+    autonumber
+    participant C as Client app
+    participant API as trading-api (cloud)
+    participant OMS as OMS (DC)
+    participant RMS as RMS (DC)
+    participant GW as Exchange gateway
+    participant EX as Exchange
+    participant K as Kafka
+    participant WS as ws-gateway
+
+    C->>API: Place order (session token, idempotency key)
+    API->>API: Auth, static IP and algo id check (API users), rate limit
+    API->>OMS: New order (Direct Connect)
+    OMS->>RMS: Pre-trade check
+    RMS->>RMS: Margin and funds, price band, freeze qty, limits
+    RMS-->>OMS: Pass, block margin
+    OMS->>GW: Send
+    GW->>EX: New order
+    EX-->>GW: Ack (exchange order id)
+    GW-->>OMS: Open
+    OMS->>K: OrderUpdated
+    K->>WS: Push to client
+    WS-->>C: Order open
+    EX-->>GW: Trade
+    GW-->>OMS: Filled
+    OMS->>RMS: Update positions and margin
+    OMS->>K: TradeExecuted
+    K->>WS: Push to client
+    WS-->>C: Order filled
+    Note over K: Back office consumes trades for<br/>contract notes and ledger (same day)

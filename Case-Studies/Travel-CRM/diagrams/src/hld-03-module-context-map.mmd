@@ -1,0 +1,32 @@
+flowchart LR
+    LEAD["Leads & CRM<br/>pipeline, tasks, follow-ups"]
+    CUST["Customers & Travellers<br/>profiles, passports"]
+    CAT["Catalogue<br/>destinations, hotels, activities,<br/>vendors, contract rates"]
+    OFF["Offers & Promotions"]
+    ITN["Itinerary & Quotes<br/>day plans, pricing, versions"]
+    BKG["Bookings<br/>supplier orchestration, vouchers"]
+    BILL["Billing<br/>invoices, GST, TCS,<br/>payments, refunds"]
+    PART["Partners & Commission"]
+    COMM["Communication<br/>WhatsApp inbox, templates"]
+    INT["Integration hub<br/>supplier and accounting adapters<br/>(anti-corruption layer)"]
+
+    LEAD -->|"LeadConverted"| CUST
+    CUST -->|"request quote"| ITN
+    CAT -->|"rates, content"| ITN
+    OFF -->|"discounts"| ITN
+    ITN -->|"QuoteAccepted"| BKG
+    BKG -->|"BookingConfirmed"| BILL
+    BILL -->|"PaymentReceived"| BKG
+    BILL -->|"CommissionEarned"| PART
+    BKG -->|"VoucherIssued"| COMM
+    BKG <-->|"search, hold, book"| INT
+    BILL -->|"journals"| INT
+
+    PLAT["Platform modules used by all:<br/>Identity & Tenancy · Files & Documents ·<br/>Audit · Reporting (reads replicas)"]
+
+    classDef core fill:#fff4e0,stroke:#c98a1e,stroke-width:2px
+    classDef sup fill:#e8f1fb,stroke:#5b7aa9
+    classDef gen fill:#f2f2f2,stroke:#777777
+    class ITN,BKG core
+    class LEAD,CUST,CAT,BILL,PART,OFF,COMM sup
+    class INT,PLAT gen

@@ -1,0 +1,27 @@
+flowchart TB
+    U["Request from agent<br/>acme.travelcrm.app"] --> R["Resolve tenant<br/>subdomain or custom domain"]
+    R --> T["Token claims<br/>tenant_id, partner_id, role"]
+    T --> M{"Tenant tier"}
+
+    M -->|"Starter / Growth<br/>(most tenants)"| POOL["Pool model<br/>shared Aurora cluster<br/>tenant_id on every row<br/>PostgreSQL row-level security"]
+    M -->|"Enterprise"| BRIDGE["Bridge model<br/>own schema in shared cluster<br/>own S3 prefix and KMS key"]
+    M -->|"Regulated / very large"| SILO["Silo model<br/>dedicated Aurora cluster<br/>optional dedicated region"]
+
+    POOL --> GUARD["Guard rails in every model"]
+    BRIDGE --> GUARD
+    SILO --> GUARD
+
+    GUARD --> G1["SET app.tenant_id per transaction<br/>RLS policies on all tables"]
+    GUARD --> G2["Prisma client extension<br/>adds tenant filter"]
+    GUARD --> G3["Cache keys and S3 prefixes<br/>prefixed with tenant_id"]
+    GUARD --> G4["Per-tenant rate limits<br/>and supplier quotas"]
+    GUARD --> G5["Tests: cross-tenant read<br/>attempts must fail in CI"]
+
+    classDef pool fill:#e9f6e9,stroke:#4f9a4f
+    classDef bridge fill:#fff4e0,stroke:#c98a1e
+    classDef silo fill:#fdecec,stroke:#b85454
+    classDef g fill:#eef0fb,stroke:#5b62a9
+    class POOL pool
+    class BRIDGE bridge
+    class SILO silo
+    class G1,G2,G3,G4,G5,GUARD g

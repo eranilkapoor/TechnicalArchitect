@@ -1,0 +1,39 @@
+flowchart LR
+    subgraph DC["Mumbai DC"]
+        direction TB
+        F1["NSE feed<br/>(multicast)"]
+        F2["BSE feed"]
+        F3["MCX feed"]
+        FH["Feed handlers<br/>decode, gap recovery"]
+        NORM["Normaliser<br/>common tick format,<br/>conflation per 100 ms"]
+        F1 --> FH
+        F2 --> FH
+        F3 --> FH
+        FH --> NORM
+    end
+
+    subgraph Cloud["AWS Mumbai"]
+        direction TB
+        BUS["Tick bus<br/>NATS JetStream / Kafka"]
+        SNAP[("Valkey<br/>last quote, market depth")]
+        WSG["ws-gateway pods<br/>subscriptions per client,<br/>binary frames"]
+        CANDLE["Candle builder<br/>1 min to 1 day OHLC"]
+        CH[("ClickHouse<br/>ticks and candles")]
+    end
+
+    CLIENTS["Web and mobile clients<br/>about 2 million connections"]
+
+    NORM -->|"Direct Connect"| BUS
+    BUS --> SNAP
+    BUS --> WSG
+    BUS --> CANDLE --> CH
+    WSG --> CLIENTS
+    SNAP -->|"snapshot on subscribe"| WSG
+    CH -->|"chart history API"| CLIENTS
+
+    classDef d fill:#fdecec,stroke:#b85454
+    classDef c fill:#fff4e0,stroke:#c98a1e
+    classDef n fill:#eef0fb,stroke:#5b62a9
+    class F1,F2,F3,FH,NORM d
+    class BUS,WSG,CANDLE c
+    class SNAP,CH,CLIENTS n

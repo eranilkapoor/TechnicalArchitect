@@ -1,0 +1,31 @@
+sequenceDiagram
+    autonumber
+    participant U as Applicant
+    participant ON as Onboarding service
+    participant PAN as PAN verification
+    participant KRA as KRA / CKYC
+    participant DL as DigiLocker (Aadhaar)
+    participant BK as Bank verification
+    participant ES as Aadhaar eSign
+    participant DP as Depository (CDSL/NSDL)
+    participant EX as Exchanges (UCC)
+
+    U->>ON: Mobile and email OTP
+    U->>ON: PAN, date of birth
+    ON->>PAN: Verify PAN, name, PAN-Aadhaar link
+    ON->>KRA: Fetch existing KYC
+    alt KYC not found or incomplete
+        ON->>DL: Consent, fetch Aadhaar XML and documents
+        DL-->>ON: Verified identity and address
+    end
+    U->>ON: Selfie, live video IPV, signature
+    ON->>ON: Liveness and face match, geo-location check
+    U->>ON: Bank account
+    ON->>BK: Penny drop / reverse penny drop
+    U->>ON: Segments, nominee, declarations (income for F&O)
+    ON->>ES: eSign account opening form
+    ES-->>ON: Signed PDF
+    ON->>KRA: Upload or modify KYC
+    ON->>DP: Open demat account (BO id)
+    ON->>EX: Register UCC per exchange
+    ON-->>U: Account active, welcome kit

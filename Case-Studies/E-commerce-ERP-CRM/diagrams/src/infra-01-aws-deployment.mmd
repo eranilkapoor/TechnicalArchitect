@@ -1,0 +1,50 @@
+flowchart TB
+    subgraph Global["Global edge"]
+        R53["Route 53"] --> CF["CloudFront + WAF Bot Control<br/>+ Shield Advanced"]
+        WR["Virtual waiting room<br/>(flash sales)"]
+        CF --> WR
+    end
+
+    subgraph Primary["ap-south-1 Mumbai (primary)"]
+        direction TB
+        subgraph VPC["VPC across 3 AZs"]
+            direction TB
+            ALB["ALB (public subnets)"]
+            subgraph AppT["Private app subnets"]
+                ECS["ECS Fargate services<br/>storefront (Next.js), storefront-bff,<br/>commerce-core, search-api,<br/>worker, indexer, integration-hub"]
+            end
+            subgraph DataT["Private data subnets"]
+                AUR[("Aurora PostgreSQL<br/>writer + 2 readers")]
+                VAL[("ElastiCache Valkey<br/>cluster mode")]
+                OSD[("OpenSearch<br/>3 AZ domain")]
+            end
+        end
+        S3P[("S3: media, invoices,<br/>data lake")]
+        MSG["EventBridge, SQS,<br/>Kinesis, Firehose"]
+    end
+
+    subgraph DR["ap-south-2 Hyderabad (DR)"]
+        direction TB
+        AURDR[("Aurora Global<br/>Database secondary")]
+        S3DR[("S3 replica")]
+        ECSDR["ECS services<br/>warm standby, minimum size"]
+    end
+
+    WR --> ALB
+    ALB --> ECS
+    ECS --> AUR
+    ECS --> VAL
+    ECS --> OSD
+    ECS --> S3P
+    ECS --> MSG
+    AUR -.->|"replication"| AURDR
+    S3P -.->|"CRR"| S3DR
+
+    classDef e fill:#e6f4f1,stroke:#3c8c7c
+    classDef a fill:#fff4e0,stroke:#c98a1e
+    classDef d fill:#fdecec,stroke:#b85454
+    classDef x fill:#f2f2f2,stroke:#777777
+    class R53,CF,WR,ALB e
+    class ECS,ECSDR a
+    class AUR,VAL,OSD,S3P,AURDR,S3DR d
+    class MSG x

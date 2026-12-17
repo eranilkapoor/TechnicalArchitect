@@ -1,0 +1,22 @@
+sequenceDiagram
+    autonumber
+    participant U as Agent browser
+    participant BFF as web-bff
+    participant COG as Cognito user pool<br/>(or tenant SSO via SAML/OIDC)
+    participant API as crm-api
+    participant DB as Aurora PostgreSQL
+
+    U->>BFF: GET acme.travelcrm.app
+    BFF->>BFF: Resolve tenant from host
+    BFF->>COG: OIDC authorize + PKCE (tenant hint)
+    COG-->>U: Login page, MFA for admins
+    U->>COG: Credentials / passkey
+    COG-->>BFF: Code
+    BFF->>COG: Exchange code for tokens
+    BFF-->>U: HttpOnly session cookie (tokens stay server-side)
+    U->>BFF: API call with cookie
+    BFF->>API: Access token (tenant_id, partner_id, roles)
+    API->>API: Guard: role and permission check
+    API->>DB: BEGIN, SET LOCAL app.tenant_id = token tenant
+    DB-->>API: Rows filtered by RLS policy
+    API-->>U: Response (audit log written)

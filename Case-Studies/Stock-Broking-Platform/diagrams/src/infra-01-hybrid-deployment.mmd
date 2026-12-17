@@ -1,0 +1,45 @@
+flowchart TB
+    subgraph DCP["Primary DC, Mumbai (near exchanges)"]
+        direction TB
+        LL["Leased lines to NSE, BSE, MCX<br/>(two providers)"]
+        CORE["Trading core on bare metal<br/>OMS, RMS, gateways, feed handlers<br/>active-passive pairs"]
+        KD["Kafka cluster"]
+        HSM["HSMs<br/>signing keys"]
+        LL --- CORE --- KD
+    end
+
+    subgraph AWS1["AWS ap-south-1 Mumbai"]
+        direction TB
+        EKS["EKS across 3 AZs<br/>trading-api, ws-gateway, onboarding,<br/>funds, back-office, reports"]
+        AUR[("Aurora PostgreSQL")]
+        MSK["Amazon MSK"]
+        CHC[("ClickHouse<br/>on EKS or ClickHouse Cloud")]
+        S3[("S3 Object Lock")]
+        EKS --- AUR
+        EKS --- MSK
+        EKS --- CHC
+        EKS --- S3
+    end
+
+    subgraph DRDC["DR DC (exchange DR city)"]
+        direction TB
+        CORE2["Trading core standby<br/>exchange DR links"]
+    end
+
+    subgraph AWS2["AWS ap-south-2 Hyderabad (DR)"]
+        direction TB
+        EKS2["EKS warm standby"]
+        AUR2[("Aurora Global<br/>Database secondary")]
+    end
+
+    DCP <-->|"AWS Direct Connect<br/>2 x 10 Gbps, redundant"| AWS1
+    DRDC <-->|"Direct Connect"| AWS2
+    DCP -.->|"replication"| DRDC
+    AWS1 -.->|"replication"| AWS2
+
+    classDef dc fill:#fdecec,stroke:#b85454
+    classDef aws fill:#fff4e0,stroke:#c98a1e
+    classDef d fill:#e8f1fb,stroke:#5b7aa9
+    class LL,CORE,KD,HSM,CORE2 dc
+    class EKS,MSK,EKS2 aws
+    class AUR,CHC,S3,AUR2 d

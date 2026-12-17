@@ -1,0 +1,57 @@
+flowchart TB
+    subgraph Global["Global edge"]
+        CF["CloudFront + WAF + Shield"]
+        R53["Route 53<br/>tenant subdomains, health checks"]
+    end
+
+    subgraph Primary["ap-south-1 Mumbai (primary)"]
+        direction TB
+        subgraph VPC["VPC across 3 AZs"]
+            direction TB
+            subgraph Pub["Public subnets"]
+                ALB["ALB"]
+                NAT["NAT gateways"]
+            end
+            subgraph PrivApp["Private app subnets"]
+                ECS["ECS Fargate services<br/>web-bff, crm-api, worker,<br/>supplier-gateway, notifier"]
+            end
+            subgraph PrivData["Private data subnets"]
+                AUR[("Aurora PostgreSQL<br/>writer + reader")]
+                VAL[("ElastiCache Valkey")]
+                OSD[("OpenSearch<br/>2 nodes")]
+            end
+        end
+        S3P[("S3 buckets<br/>documents, exports")]
+        SQSP["SQS / SNS / EventBridge"]
+        SEC["Secrets Manager, KMS"]
+    end
+
+    subgraph DR["ap-south-2 Hyderabad (DR)"]
+        direction TB
+        AURDR[("Aurora Global Database<br/>secondary")]
+        S3DR[("S3 replica")]
+        ECSDR["ECS services<br/>scaled to zero, pilot light"]
+    end
+
+    CF --> ALB
+    R53 --> CF
+    ALB --> ECS
+    ECS --> AUR
+    ECS --> VAL
+    ECS --> OSD
+    ECS --> S3P
+    ECS --> SQSP
+    ECS --> SEC
+    ECS --> NAT
+    NAT -->|"egress to suppliers,<br/>static IPs for allow-lists"| EXT["Suppliers and gateways"]
+    AUR -.->|"storage replication<br/>RPO about 1 s"| AURDR
+    S3P -.->|"CRR"| S3DR
+
+    classDef e fill:#e6f4f1,stroke:#3c8c7c
+    classDef a fill:#fff4e0,stroke:#c98a1e
+    classDef d fill:#fdecec,stroke:#b85454
+    classDef x fill:#f2f2f2,stroke:#777777
+    class CF,R53,ALB,NAT e
+    class ECS,ECSDR a
+    class AUR,VAL,OSD,S3P,AURDR,S3DR d
+    class SQSP,SEC,EXT x

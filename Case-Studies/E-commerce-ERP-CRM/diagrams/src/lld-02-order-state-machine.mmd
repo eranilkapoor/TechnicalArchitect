@@ -1,0 +1,23 @@
+stateDiagram-v2
+    [*] --> Placed: checkout complete
+    Placed --> PaymentPending: online payment
+    Placed --> Confirmed: COD (risk check passed)
+    PaymentPending --> Confirmed: payment captured
+    PaymentPending --> Cancelled: payment failed or timed out
+    Confirmed --> Packed: seller packs
+    Confirmed --> Cancelled: customer or seller cancels
+    Packed --> Shipped: AWB created, handed to courier
+    Shipped --> OutForDelivery
+    OutForDelivery --> Delivered
+    OutForDelivery --> RTO: delivery failed
+    RTO --> Returned: back at warehouse
+    Delivered --> ReturnRequested: within return window
+    ReturnRequested --> ReturnPickedUp
+    ReturnPickedUp --> Refunded: QC passed
+    ReturnPickedUp --> ReturnRejected: QC failed
+    Delivered --> Completed: return window closed
+    Completed --> [*]
+    Refunded --> [*]
+    Cancelled --> [*]
+    Returned --> [*]
+    ReturnRejected --> Completed

@@ -1,0 +1,102 @@
+block-beta
+    columns 1
+
+    block:l1
+        columns 6
+        h1["1. Presentation (UI)"]
+        a1["Next.js 16 storefront<br/>B2C + B2B, SSR/ISR"]
+        a2["React 19 SPAs<br/>admin console, seller center"]
+        a3["POS PWA<br/>offline, barcode"]
+        a4["Expo React Native<br/>shopper + delivery apps"]
+        a5["shadcn/ui + Tailwind<br/>AG Grid for back office"]
+    end
+
+    block:l2
+        columns 6
+        h2["2. Edge and API gateway"]
+        b1["CloudFront + WAF<br/>Bot Control, Shield"]
+        b2["Virtual waiting room<br/>for flash sales"]
+        b3["Application<br/>Load Balancer"]
+        b4["storefront-bff<br/>cached reads"]
+        b5["API Gateway<br/>seller + partner APIs"]
+    end
+
+    block:l3
+        columns 6
+        h3["3. Application (backend)"]
+        c1["Node.js LTS + NestJS 11<br/>commerce-core monolith"]
+        c2["Orders, inventory,<br/>pricing, promotions"]
+        c3["Marketplace: sellers,<br/>commission, settlement"]
+        c4["ERP: purchasing, GRN,<br/>warehouse, ledger"]
+        c5["CRM: leads, tickets,<br/>segments, loyalty"]
+    end
+
+    block:l4
+        columns 6
+        h4["4. Integration and messaging"]
+        d1["Outbox + EventBridge<br/>+ SQS/SNS"]
+        d2["Razorpay Route,<br/>Stripe Connect, UPI, COD"]
+        d3["Shiprocket, Delhivery,<br/>BlueDart, ONDC"]
+        d4["GST e-invoice,<br/>e-way bill, Tally"]
+        d5["WhatsApp, SES, SMS,<br/>MoEngage / WebEngage"]
+    end
+
+    block:l5
+        columns 6
+        h5["5. Data"]
+        e1[("Aurora PostgreSQL<br/>orders, stock, ledger")]
+        e2[("OpenSearch<br/>product search")]
+        e3[("ElastiCache Valkey<br/>carts, stock counters")]
+        e4[("S3 + CloudFront<br/>images, invoices")]
+        e5[("Kinesis<br/>clickstream")]
+    end
+
+    block:l6
+        columns 6
+        h6["6. Analytics and reporting"]
+        f1["S3 lake + Glue<br/>+ Athena"]
+        f2["Redshift Serverless<br/>warehouse"]
+        f3["QuickSight embedded<br/>seller dashboards"]
+        f4["dbt models<br/>sales, stock, CLV"]
+        f5["PostHog<br/>funnels, A/B tests"]
+    end
+
+    block:l7
+        columns 6
+        h7["7. AI"]
+        g1["Amazon Personalize<br/>recommendations"]
+        g2["Semantic search<br/>Bedrock embeddings"]
+        g3["Bedrock Claude<br/>listings, support bot"]
+        g4["SageMaker<br/>demand forecasting"]
+        g5["Fraud and RTO<br/>risk scoring"]
+    end
+
+    block:x
+        columns 6
+        hx["Supporting layers<br/>(used by every layer)"]
+        x1["8. Identity and access<br/>Cognito: shoppers OTP,<br/>staff SSO, seller orgs,<br/>RBAC + seller scope"]
+        x2["9. Security and compliance<br/>KMS, Secrets Manager,<br/>GuardDuty, PCI DSS SAQ A,<br/>DPDP Act, GST rules"]
+        x3["10. Observability<br/>OpenTelemetry, Pino,<br/>CloudWatch, X-Ray,<br/>Grafana, Sentry RUM"]
+        x4["11. Infrastructure<br/>ECS on Fargate, Graviton,<br/>Mumbai primary,<br/>Hyderabad DR"]
+        x5["12. DevOps and quality<br/>GitHub Actions, Terraform,<br/>Vitest, Playwright, Pact,<br/>k6 peak tests, SonarQube"]
+    end
+
+    classDef head fill:#1f3b63,stroke:#1f3b63,color:#ffffff
+    classDef ui fill:#eef0fb,stroke:#5b62a9
+    classDef edge fill:#e6f4f1,stroke:#3c8c7c
+    classDef app fill:#fff4e0,stroke:#c98a1e
+    classDef integ fill:#e9f6e9,stroke:#4f9a4f
+    classDef data fill:#fdecec,stroke:#b85454
+    classDef anal fill:#e8f1fb,stroke:#5b7aa9
+    classDef ai fill:#f3ecfa,stroke:#8a5bb0
+    classDef xcut fill:#f2f2f2,stroke:#777777
+
+    class h1,h2,h3,h4,h5,h6,h7,hx head
+    class a1,a2,a3,a4,a5 ui
+    class b1,b2,b3,b4,b5 edge
+    class c1,c2,c3,c4,c5 app
+    class d1,d2,d3,d4,d5 integ
+    class e1,e2,e3,e4,e5 data
+    class f1,f2,f3,f4,f5 anal
+    class g1,g2,g3,g4,g5 ai
+    class x1,x2,x3,x4,x5 xcut

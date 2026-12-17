@@ -1,0 +1,26 @@
+sequenceDiagram
+    autonumber
+    participant U as Shopper
+    participant BFF as storefront-bff
+    participant CO as Checkout
+    participant PR as Pricing & Promotions
+    participant IN as Inventory
+    participant PG as Razorpay / Stripe
+    participant OR as Orders
+    participant EV as EventBridge
+
+    U->>BFF: Place order (cart, address, payment method)
+    BFF->>CO: Checkout (idempotency key)
+    CO->>PR: Final price, coupon, shipping, GST per line
+    CO->>IN: Reserve stock per variant and warehouse
+    IN-->>CO: Reserved (expires in 10 min)
+    CO->>OR: Create order + sub-orders per seller (PaymentPending)
+    CO->>PG: Create payment order (with split transfers per seller)
+    PG-->>U: Hosted checkout (UPI, card, net banking, wallet, EMI)
+    U->>PG: Pay
+    PG->>OR: payment.captured webhook (signature verified)
+    OR->>PG: Fetch payment to confirm
+    OR->>IN: Commit reservation
+    OR->>EV: OrderConfirmed (via outbox)
+    EV-->>U: WhatsApp and email confirmation
+    EV-->>EV: Sellers notified, invoices generated

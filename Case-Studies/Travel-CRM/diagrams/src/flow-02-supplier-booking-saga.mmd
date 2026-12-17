@@ -1,0 +1,34 @@
+sequenceDiagram
+    autonumber
+    participant B as Bookings (saga)
+    participant G as Supplier gateway
+    participant H as Hotel bedbank
+    participant F as GDS / airline
+    participant P as Billing
+    participant N as Communication
+
+    B->>G: Hold hotel (idempotency key)
+    G->>H: Pre-book / price check
+    H-->>G: Hold ref, expiry 30 min
+    B->>G: Hold flight
+    G->>F: Create PNR (fare quote)
+    F-->>G: PNR, time limit
+    B->>P: Request payment for booking
+    P-->>B: PaymentCaptured
+    B->>G: Confirm hotel
+    G->>H: Book
+    H-->>G: Confirmed
+    B->>G: Issue ticket
+    G->>F: Ticket PNR
+    alt ticketing fails
+        F-->>G: Error
+        B->>G: Compensate: cancel hotel
+        G->>H: Cancel (free within window)
+        B->>P: Refund or re-quote
+        B-->>N: Notify agent to rebook
+    else ticketing succeeds
+        F-->>G: Ticket numbers
+        B->>B: Status Confirmed, store supplier refs
+        B-->>N: VoucherIssued
+        N-->>N: Send vouchers by WhatsApp and email
+    end

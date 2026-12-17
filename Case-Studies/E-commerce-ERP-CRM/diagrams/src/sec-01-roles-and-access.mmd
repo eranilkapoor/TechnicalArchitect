@@ -1,0 +1,42 @@
+flowchart LR
+    subgraph Ids["Identity (Amazon Cognito)"]
+        direction TB
+        P1["Shopper pool<br/>phone OTP, Google, Apple,<br/>passkeys"]
+        P2["Staff pool<br/>SSO (Entra ID / Google),<br/>MFA required"]
+        P3["Seller pool<br/>email + MFA,<br/>org with sub-users"]
+        P4["Machine clients<br/>OAuth client credentials"]
+    end
+
+    subgraph Apps["Channels"]
+        direction TB
+        A1["Storefront, shopper app"]
+        A2["Admin and ERP console,<br/>POS"]
+        A3["Seller center"]
+        A4["Seller and partner APIs"]
+    end
+
+    subgraph Authz["Authorization in commerce-core"]
+        direction TB
+        Z1["Shopper: own orders,<br/>addresses, tickets"]
+        Z2["Staff roles: admin, finance,<br/>warehouse, support, marketing,<br/>cashier (permission sets)"]
+        Z3["Seller roles: owner, catalogue,<br/>orders, finance; every query<br/>scoped by seller_id (RLS)"]
+        Z4["API scopes per client,<br/>rate limits per seller"]
+    end
+
+    P1 --> A1 --> Z1
+    P2 --> A2 --> Z2
+    P3 --> A3 --> Z3
+    P4 --> A4 --> Z4
+
+    AUD["Audit log for every staff and seller<br/>change: prices, stock, refunds, payouts"]
+    Z2 --> AUD
+    Z3 --> AUD
+
+    classDef i fill:#eef0fb,stroke:#5b62a9
+    classDef a fill:#e6f4f1,stroke:#3c8c7c
+    classDef z fill:#fff4e0,stroke:#c98a1e
+    classDef x fill:#f2f2f2,stroke:#777777
+    class P1,P2,P3,P4 i
+    class A1,A2,A3,A4 a
+    class Z1,Z2,Z3,Z4 z
+    class AUD x

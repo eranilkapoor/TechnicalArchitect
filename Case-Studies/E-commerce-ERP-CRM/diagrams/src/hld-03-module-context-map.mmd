@@ -1,0 +1,38 @@
+flowchart LR
+    CAT["Catalogue<br/>products, variants,<br/>attributes, media"]
+    PRC["Pricing & Promotions<br/>price lists, B2B tiers,<br/>coupons, flash sales"]
+    CART["Cart & Checkout"]
+    ORD["Orders<br/>split by seller,<br/>lifecycle, RMA"]
+    INV["Inventory & Warehouse<br/>stock, reservations,<br/>transfers, batches"]
+    FUL["Fulfilment & Logistics<br/>pick, pack, ship, track"]
+    PAY["Payments<br/>capture, refunds, COD"]
+    SET["Seller Settlement<br/>commission, TCS, TDS, payouts"]
+    LED["Accounting Ledger<br/>double entry, GST"]
+    PUR["Procurement<br/>suppliers, PO, GRN"]
+    CRM["CRM<br/>customers, leads, tickets,<br/>segments, loyalty"]
+    SELLER["Seller Management<br/>onboarding, KYC, ratings"]
+
+    SELLER -->|"approved listings"| CAT
+    CAT --> PRC
+    PRC -->|"prices, discounts"| CART
+    CART -->|"OrderPlaced"| ORD
+    CART -->|"reserve stock"| INV
+    ORD -->|"OrderConfirmed"| FUL
+    PAY -->|"PaymentCaptured"| ORD
+    FUL -->|"Shipped, Delivered,<br/>Returned"| ORD
+    FUL -->|"stock out / back"| INV
+    PUR -->|"GRN: stock in"| INV
+    ORD -->|"Delivered + return<br/>window closed"| SET
+    SET -->|"journals"| LED
+    PAY -->|"journals"| LED
+    PUR -->|"supplier bills"| LED
+    ORD -->|"order history"| CRM
+
+    PLAT["Platform modules used by all:<br/>Identity & Access · Notifications ·<br/>Documents (invoices, labels) · Audit ·<br/>Reporting · Integration hub"]
+
+    classDef core fill:#fff4e0,stroke:#c98a1e,stroke-width:2px
+    classDef sup fill:#e8f1fb,stroke:#5b7aa9
+    classDef gen fill:#f2f2f2,stroke:#777777
+    class ORD,INV,SET,PRC core
+    class CAT,CART,FUL,PAY,LED,PUR,CRM,SELLER sup
+    class PLAT gen

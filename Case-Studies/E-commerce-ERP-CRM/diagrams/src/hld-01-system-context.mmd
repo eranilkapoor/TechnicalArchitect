@@ -1,0 +1,67 @@
+flowchart LR
+    subgraph People["People"]
+        direction TB
+        SHOP["B2C shopper"]
+        B2B["B2B buyer<br/>wholesaler, retailer"]
+        SELL["Seller / vendor"]
+        WH["Warehouse staff"]
+        DEL["Delivery partner"]
+        STAFF["Admin, finance,<br/>support, marketing"]
+        POS["Store cashier (POS)"]
+    end
+
+    MKT["Multi-vendor Commerce Platform<br/>marketplace + ERP + CRM<br/>catalogue, orders, inventory,<br/>settlement, accounting, CRM"]
+
+    subgraph Pay["Payments"]
+        direction TB
+        PG["Razorpay Route,<br/>Stripe Connect, UPI"]
+        BANK["Banks<br/>payouts, statements"]
+    end
+
+    subgraph Ship["Logistics"]
+        direction TB
+        AGG["Shiprocket aggregator"]
+        CARR["Delhivery, BlueDart,<br/>India Post"]
+        ONDC["ONDC network"]
+    end
+
+    subgraph Gov["Tax and finance"]
+        direction TB
+        IRP["GST e-invoice (IRP)<br/>and e-way bill"]
+        ACC["Tally, Zoho Books"]
+    end
+
+    subgraph Eng["Engagement"]
+        direction TB
+        WA["WhatsApp Business"]
+        MAIL["Email (SES), SMS,<br/>push (FCM, APNs)"]
+        CEP["MoEngage / WebEngage<br/>campaigns"]
+        ADS["Google, Meta<br/>catalogue feeds"]
+    end
+
+    SHOP --> MKT
+    B2B --> MKT
+    SELL -->|"seller center"| MKT
+    WH --> MKT
+    DEL -->|"delivery app"| MKT
+    STAFF --> MKT
+    POS --> MKT
+
+    MKT <-->|"checkout, split<br/>settlement, refunds"| PG
+    MKT <--> BANK
+    MKT <-->|"rates, AWB, tracking"| AGG
+    MKT <--> CARR
+    MKT <-->|"catalogue, orders"| ONDC
+    MKT -->|"IRN, e-way bills"| IRP
+    MKT -->|"journals"| ACC
+    MKT --> WA
+    MKT --> MAIL
+    MKT <--> CEP
+    MKT -->|"product feeds"| ADS
+
+    classDef sys fill:#1f3b63,stroke:#1f3b63,color:#ffffff
+    classDef ext fill:#eef0fb,stroke:#5b62a9
+    classDef ppl fill:#fff4e0,stroke:#c98a1e
+    class MKT sys
+    class PG,BANK,AGG,CARR,ONDC,IRP,ACC,WA,MAIL,CEP,ADS ext
+    class SHOP,B2B,SELL,WH,DEL,STAFF,POS ppl

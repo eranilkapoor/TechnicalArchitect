@@ -1,0 +1,21 @@
+stateDiagram-v2
+    [*] --> Received: from client or API
+    Received --> Rejected: validation or RMS check failed
+    Received --> PendingExchange: RMS passed, sent to exchange
+    PendingExchange --> Open: exchange acknowledged
+    PendingExchange --> Rejected: exchange rejected
+    Open --> PartiallyFilled: partial trade
+    PartiallyFilled --> Filled: remaining quantity traded
+    Open --> Filled: full trade
+    Open --> ModifyPending: modify request
+    ModifyPending --> Open: modify acknowledged
+    Open --> CancelPending: cancel request
+    PartiallyFilled --> CancelPending: cancel remaining
+    CancelPending --> Cancelled: cancel acknowledged
+    Open --> Expired: end of day (DAY validity)
+    Open --> TriggerPending: stop-loss waiting for trigger
+    TriggerPending --> Open: trigger price hit
+    Filled --> [*]
+    Cancelled --> [*]
+    Rejected --> [*]
+    Expired --> [*]

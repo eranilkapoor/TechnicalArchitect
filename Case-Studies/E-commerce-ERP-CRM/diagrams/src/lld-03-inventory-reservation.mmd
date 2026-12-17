@@ -1,0 +1,21 @@
+flowchart TB
+    A["Add to cart<br/>(no reservation)"] --> B["Start checkout"]
+    B --> C{"Atomic reserve in Valkey<br/>DECRBY available if enough<br/>(Lua script)"}
+    C -->|"not enough"| D["Show out of stock<br/>or lower quantity"]
+    C -->|"reserved"| E["Write reservation row<br/>in PostgreSQL with TTL<br/>(e.g. 10 minutes)"]
+    E --> F{"Payment result"}
+    F -->|"captured"| G["Commit: on_hand - qty,<br/>reserved - qty<br/>(PostgreSQL transaction)"]
+    F -->|"failed / expired"| H["Release: available + qty<br/>reservation cancelled"]
+    G --> I["StockChanged event<br/>to search index and sellers"]
+    H --> I
+    J["Reconciler job every minute:<br/>expire stale reservations,<br/>re-sync Valkey from PostgreSQL"] -.-> E
+    J -.-> C
+
+    classDef ok fill:#e9f6e9,stroke:#4f9a4f
+    classDef bad fill:#fdecec,stroke:#b85454
+    classDef step fill:#fff4e0,stroke:#c98a1e
+    classDef job fill:#eef0fb,stroke:#5b62a9
+    class G,I ok
+    class D,H bad
+    class A,B,E step
+    class J job
