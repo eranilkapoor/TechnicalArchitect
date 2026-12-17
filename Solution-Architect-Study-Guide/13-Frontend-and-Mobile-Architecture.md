@@ -2,7 +2,7 @@
 
 **Goal of this chapter:** make sound decisions about web rendering models, frontend structure, state, performance, micro-frontends, mobile and offline support.
 
-**Time:** 8 to 10 hours. (For framework detail see this repo's [React versus Angular](../Difference-Between-React-Angular.md).)
+**Time:** 8 to 10 hours. (For framework detail see the [React versus Angular deep dive](deep-dives/React-vs-Angular.md).)
 
 ---
 

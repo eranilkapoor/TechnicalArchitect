@@ -69,6 +69,8 @@ Process → host → AZ → region → provider → dependency (third-party API)
 | **Shuffle sharding** | Assign each customer to a random subset of workers so one bad customer affects few others |
 | **Health checks** | Liveness (restart me) versus readiness (send me traffic); do not let a shared dependency failure mark every instance unhealthy |
 
+Worked examples, settings and common mistakes: [circuit breaker deep dive](deep-dives/Circuit-Breaker-Pattern.md).
+
 Libraries: Polly / Microsoft.Extensions.Resilience (.NET), Resilience4j (Java), service mesh policies (Istio, Linkerd), cloud SDK retry settings.
 
 ### 2.3 Deployment safety

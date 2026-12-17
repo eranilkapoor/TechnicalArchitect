@@ -242,7 +242,7 @@ sequenceDiagram
 | --- | --- |
 | Timeout | Never wait forever on a dependency |
 | Retry with exponential backoff and jitter | Recover from transient failures without stampedes |
-| Circuit breaker | Stop calling a failing dependency; fail fast; probe to recover (see [Circuit Breaker Patterns](../Circuit-Breaker-Patterns.md)) |
+| Circuit breaker | Stop calling a failing dependency; fail fast; probe to recover (see the [circuit breaker deep dive](deep-dives/Circuit-Breaker-Pattern.md)) |
 | Bulkhead | Isolate resources (thread pools, connection pools, cells) so one failure does not sink everything |
 | Fallback / graceful degradation | Serve cached or reduced functionality |
 | Rate limiting and throttling | Protect services from overload |

@@ -57,7 +57,7 @@ flowchart LR
 - **Fast feedback:** pull request checks under 10 minutes; push slow tests later in the pipeline.
 - **Everything as code:** pipelines, infrastructure, policies, dashboards.
 - **No long-lived credentials:** OIDC federation from CI to cloud.
-- **Quality gates** that block on failure: tests, coverage of critical code, vulnerability thresholds, SLO checks after deploy.
+- **Quality gates** that block on failure: tests, coverage of critical code, vulnerability thresholds, SLO checks after deploy. (Hands-on: [SonarQube deep dive](deep-dives/SonarQube.md).)
 - **Ephemeral environments** per pull request for reviewing changes in isolation.
 
 ### 3.3 Tools

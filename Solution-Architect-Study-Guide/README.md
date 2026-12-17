@@ -108,8 +108,12 @@ Chapter [01](01-Architect-Role-and-Mindset.md) explains each role in depth.
 
 ## Related material in this repo
 
-- [Interview questions and answers](../Interview-Questions-and-Answers.md)
-- [Migration techniques](../Migration-Techniques.md)
-- [Circuit breaker patterns](../Circuit-Breaker-Patterns.md)
+- **Deep dives** (in [deep-dives/](deep-dives/)):
+  - [Circuit breaker pattern](deep-dives/Circuit-Breaker-Pattern.md) (chapters 03 and 10)
+  - [React versus Angular](deep-dives/React-vs-Angular.md) (chapter 13)
+  - [Scheduled EC2 start and stop](deep-dives/EC2-Scheduled-Start-Stop.md) (chapter 08, FinOps)
+  - [Migration techniques: lift-and-shift, re-platforming, re-architecting](deep-dives/Migration-Techniques.md) (chapter 16)
+  - [SonarQube](deep-dives/SonarQube.md) (chapter 11)
+  - [Interview questions and answers](deep-dives/Interview-Questions-and-Answers.md), a personal answer bank (chapter 18)
 - [Case study: Insurance broking platform](../Case-Studies/Insurance-Broking-Platform/Technical-Architecture.md), a full worked architecture with [32 diagrams](../Case-Studies/Insurance-Broking-Platform/diagrams/README.md)
 - [Case study: Travel CRM](../Case-Studies/Travel-CRM/README.md), [E-commerce ERP and CRM](../Case-Studies/E-commerce-ERP-CRM.md), [Stock trading app](../Case-Studies/Zerodha-like-Stock-Trading-App.md)

@@ -14,13 +14,13 @@ This roadmap assumes you're already a working developer. Build these foundations
 ### Solution Architect Study Guide
 * [Solution Architect Study Guide](Solution-Architect-Study-Guide/README.md) — complete, stack-agnostic guide in 20 chapters (role, fundamentals, styles and patterns, DDD, system design, data, integration, cloud, security, reliability, DevOps, AI, frontend, documentation, strategy, migration, katas, interviews, certifications, competency matrix) plus [templates](Solution-Architect-Study-Guide/templates/) for ADRs, solution design documents, NFRs, reviews, threat models, RFCs and vendor evaluations
 
-### Reference Topics
-* [Circuit Breaker Patterns](Circuit-Breaker-Patterns.md)
-* [Difference Between React & Angular](Difference-Between-React-Angular.md)
-* [EC2 Auto Start and Stop](EC2-AutoStart-and-Stop.md)
-* [Migration Techniques](Migration-Techniques.md)
-* [SonarQube](SonarQube.md)
-* [Interview Questions and Answers](Interview-Questions-and-Answers.md)
+### Reference Topics (deep dives inside the study guide)
+* [Circuit Breaker Pattern](Solution-Architect-Study-Guide/deep-dives/Circuit-Breaker-Pattern.md): supports chapters 03 and 10
+* [React versus Angular](Solution-Architect-Study-Guide/deep-dives/React-vs-Angular.md): supports chapter 13
+* [Scheduled EC2 Start and Stop](Solution-Architect-Study-Guide/deep-dives/EC2-Scheduled-Start-Stop.md): supports chapter 08 (FinOps)
+* [Migration Techniques](Solution-Architect-Study-Guide/deep-dives/Migration-Techniques.md): supports chapter 16
+* [SonarQube](Solution-Architect-Study-Guide/deep-dives/SonarQube.md): supports chapter 11
+* [Interview Questions and Answers](Solution-Architect-Study-Guide/deep-dives/Interview-Questions-and-Answers.md): personal answer bank for chapter 18
 
 ### Real-Project Case Studies
 Converting real/practice projects into architecture case studies, per the "Pro Tip" below.

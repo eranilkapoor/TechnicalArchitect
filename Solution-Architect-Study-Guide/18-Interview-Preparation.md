@@ -1,6 +1,6 @@
 # 18. Interview Preparation
 
-**Goal of this chapter:** prepare for technical and solution architect interviews: the round types, how to run a design interview, behavioural answers, and a question bank. (Also see this repo's [Interview Questions and Answers](../Interview-Questions-and-Answers.md).)
+**Goal of this chapter:** prepare for technical and solution architect interviews: the round types, how to run a design interview, behavioural answers, and a question bank. (Also see the [personal interview answer bank](deep-dives/Interview-Questions-and-Answers.md).)
 
 **Time:** 15 to 20 hours in the month before interviewing.
 

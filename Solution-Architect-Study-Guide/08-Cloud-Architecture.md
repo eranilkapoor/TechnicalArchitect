@@ -206,7 +206,7 @@ Teams take ownership of their cloud usage; decisions are driven by business valu
 | Managed service pricing models | Compare provisioned versus on-demand / serverless at your load |
 | Logging and monitoring | Sampling, log levels, retention tiers; logs often become a top-5 cost |
 | Licences | Open-source databases and Linux remove licence cost |
-| Idle resources | Tag ownership, scheduled shutdown, automated clean-up |
+| Idle resources | Tag ownership, scheduled shutdown (hands-on: [scheduled EC2 start and stop](deep-dives/EC2-Scheduled-Start-Stop.md)), automated clean-up |
 
 ### 9.3 Practices
 

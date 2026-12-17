@@ -1,6 +1,6 @@
 # 16. Migration and Modernization
 
-**Goal of this chapter:** assess legacy systems, choose modernization strategies, plan incremental migrations with low risk, and move data safely. (See also this repo's [Migration Techniques](../Migration-Techniques.md) and the [insurance broking case study](../Case-Studies/Insurance-Broking-Platform/Technical-Architecture.md#19-migration-architecture-and-roadmap).)
+**Goal of this chapter:** assess legacy systems, choose modernization strategies, plan incremental migrations with low risk, and move data safely. (See also the [migration techniques deep dive](deep-dives/Migration-Techniques.md) and the [insurance broking case study](../Case-Studies/Insurance-Broking-Platform/Technical-Architecture.md#19-migration-architecture-and-roadmap).)
 
 **Time:** 10 to 12 hours.
 
@@ -50,7 +50,7 @@ Modernization is **expensive and risky**. Do it for a business reason, measured 
 | **Repurchase** | Replace with SaaS | Medium | Stop maintaining it | Custom CRM → Salesforce or Dynamics |
 | **Refactor / re-architect** | Rebuild for cloud-native | Highest | Agility, scalability | Monolith → modular, event-driven services |
 
-Most portfolios use several Rs. A common sequence: rehost quickly to exit the data centre, then replatform and refactor the systems that matter most.
+Most portfolios use several Rs. A common sequence: rehost quickly to exit the data centre, then replatform and refactor the systems that matter most. Rehost, replatform and refactor are compared in detail, with pros, cons and examples, in the [migration techniques deep dive](deep-dives/Migration-Techniques.md).
 
 ---
 

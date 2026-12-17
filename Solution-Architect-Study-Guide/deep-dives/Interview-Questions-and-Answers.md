@@ -1,11 +1,17 @@
-Here’s a list of commonly asked **interview questions** for a Technical Architect position, along with detailed sample answers tailored to your expertise in full-stack development:
+# Interview Questions and Answers: Personal Answer Bank
+
+> Part of the [Solution Architect Study Guide](../README.md). This is a personal answer bank, written in the first person from my own experience. Use it together with [chapter 18, interview preparation](../18-Interview-Preparation.md), which covers interview formats, the system design approach, the STAR method and a wider question bank.
+>
+> Tip: rehearse these answers aloud, keep each to about 2 minutes, and refresh the numbers and examples with your most recent projects.
+
+## Part 1: Technical Architect questions
 
 ---
 
 ### **General Questions**
 1. **Tell us about your experience as a Technical Architect.**
    - **Answer:** 
-      "I have over 13+ years of experience in software development, team leading and architecting. During this time, I’ve led multiple projects across domains such as AI/ML, Gaming, SaaS, CRM, Education and Travel. My expertise includes designing scalable solutions, implementing microservices architectures, and leading teams of varying sizes. In my current role, I focus on requirement analysis, creating technical design documents, reviewing code, and ensuring alignment with business goals."
+      "I have 13+ years of experience in software development, team leading and architecting. During this time, I’ve led multiple projects across domains such as AI/ML, Gaming, SaaS, CRM, Education and Travel. My expertise includes designing scalable solutions, implementing microservices architectures, and leading teams of varying sizes. In my current role, I focus on requirement analysis, creating technical design documents, reviewing code, and ensuring alignment with business goals."
 
 ---
 
@@ -124,9 +130,9 @@ Here’s a list of commonly asked **interview questions** for a Technical Archit
 
 ---
 
-These questions and answers should help you prepare confidently for a Technical Architect position, showcasing your technical depth, leadership abilities, and problem-solving skills. Let me know if you'd like to expand on specific topics!
-
 ---
+
+## Part 2: Advanced questions
 
 ### **Advanced System Design Questions**
 1. **How would you design a high-availability system?**
@@ -299,7 +305,7 @@ These questions and answers should help you prepare confidently for a Technical 
 
 ---
 
-Here are some focused interview questions and answers tailored to a UI Architect role emphasizing front-end development:
+## Part 3: UI Architect (frontend) questions
 
 ---
 
@@ -376,6 +382,3 @@ Here are some focused interview questions and answers tailored to a UI Architect
      - Batching updates when possible.
      - Using libraries like React-Window for rendering large lists efficiently.
 
----
-
-Would you like me to expand on any particular area or provide additional scenario-based questions?
