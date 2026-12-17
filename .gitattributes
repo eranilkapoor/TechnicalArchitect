@@ -1,0 +1,6 @@
+# Shell scripts must keep Unix (LF) line endings or bash fails on checkout under Windows.
+*.sh text eol=lf
+
+# Rendered diagrams and source documents are binary: never touch their line endings.
+*.png binary
+*.docx binary
