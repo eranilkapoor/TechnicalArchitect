@@ -1,0 +1,6 @@
+# Generated media (slides, videos, images) stays local and is never pushed
+assets/
+
+# OS and editor clutter
+.DS_Store
+Thumbs.db
